@@ -15,6 +15,7 @@ import {
   renderProceduralVideo,
 } from "@/lib/procedural-render";
 import { generateSceneImage, SceneImageError } from "@/lib/scene-image";
+import { proceduralResolutionLabel } from "@/lib/video-providers";
 
 export type GenerationStatus = "idle" | "working" | "done";
 export type GenerationProvider = "demo" | "procedural";
@@ -157,6 +158,10 @@ export function useDemoGeneration(provider: GenerationProvider = "demo") {
           ),
           source: "procedural",
           motion: "simulated",
+          provider: "procedural",
+          resolution: proceduralResolutionLabel(
+            input.aspect === "9:16" ? "9:16" : "16:9",
+          ),
           sizeLabel: formatBytes(blob.size),
         });
         registerVideoBlob(video.id, blob);

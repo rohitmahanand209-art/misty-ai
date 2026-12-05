@@ -29,6 +29,8 @@ export type DemoVideo = {
   sizeLabel: string;
   source?: "demo" | "procedural";
   motion?: "simulated";
+  /** Which video provider produced this render, when known. */
+  provider?: "procedural" | "pixverse-v6";
 };
 
 export const VIDEO_SECONDS = 10;

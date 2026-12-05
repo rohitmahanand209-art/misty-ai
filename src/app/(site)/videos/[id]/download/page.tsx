@@ -26,13 +26,8 @@ import {
 } from "@/lib/video-blobs";
 import { MODE_LABELS, type DemoVideo } from "@/lib/demo-data";
 import { detectCharacterAction } from "@/lib/motion-intent";
+import { exportQualityOptions } from "@/lib/video-providers";
 import { cn } from "@/lib/utils";
-
-const QUALITIES = [
-  { id: "720p", label: "720p HD", note: "Free plan · smallest file", locked: false },
-  { id: "1080p", label: "1080p Full HD", note: "Pro plan · recommended", locked: false },
-  { id: "4k", label: "4K Ultra HD", note: "Premium plan · coming soon", locked: true },
-];
 
 function wrapText(
   ctx: CanvasRenderingContext2D,
@@ -68,7 +63,7 @@ export default function DownloadPage() {
   const params = useParams<{ id: string }>();
   const [video, setVideo] = useState<DemoVideo | null>(null);
   const [ready, setReady] = useState(false);
-  const [quality, setQuality] = useState("1080p");
+  const [quality, setQuality] = useState("actual");
   const [copied, setCopied] = useState(false);
   const [clip, setClip] = useState<{
     url: string;
@@ -105,6 +100,7 @@ export default function DownloadPage() {
   }
 
   const activeVideo = video;
+  const qualityOptions = exportQualityOptions(activeVideo.aspect);
 
   async function downloadPoster() {
     const aspect = activeVideo.aspect;
@@ -234,7 +230,9 @@ export default function DownloadPage() {
       `Duration: ${activeVideo.duration} seconds`,
       `Voice over: ${activeVideo.voice}`,
       `Resolution: ${activeVideo.resolution}`,
-      `Selected quality: ${quality}`,
+      `Selected quality: ${
+        qualityOptions.find((option) => option.id === quality)?.label ?? quality
+      }`,
       `Created: ${new Date(activeVideo.createdAt).toLocaleString("en-IN")}`,
       "",
       "PROMPT",
@@ -323,15 +321,15 @@ export default function DownloadPage() {
               Quality
             </p>
             <div className="mt-2 space-y-1.5">
-              {QUALITIES.map((item) => (
+              {qualityOptions.map((item) => (
                 <button
                   key={item.id}
                   type="button"
-                  disabled={item.locked}
-                  onClick={() => setQuality(item.id)}
+                  disabled={!item.available}
+                  onClick={() => item.available && setQuality(item.id)}
                   className={cn(
                     "flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left transition",
-                    item.locked
+                    !item.available
                       ? "cursor-not-allowed border-white/5 bg-white/[0.01] opacity-60"
                       : quality === item.id
                         ? "border-violet-400/60 bg-violet-500/15"
@@ -342,7 +340,7 @@ export default function DownloadPage() {
                     <span className="flex items-center gap-1.5 text-xs font-medium text-white">
                       <MonitorPlay className="size-3.5 text-violet-300" />
                       {item.label}
-                      {item.locked && <Lock className="size-3 text-white/35" />}
+                      {!item.available && <Lock className="size-3 text-white/35" />}
                     </span>
                     <span className="mt-0.5 block text-[10px] text-white/40">
                       {item.note}
@@ -351,18 +349,23 @@ export default function DownloadPage() {
                   <span
                     className={cn(
                       "grid size-4 place-items-center rounded-full border",
-                      quality === item.id && !item.locked
+                      quality === item.id && item.available
                         ? "border-violet-300 bg-violet-400"
                         : "border-white/20",
                     )}
                   >
-                    {quality === item.id && !item.locked && (
+                    {quality === item.id && item.available && (
                       <Check className="size-2.5 text-white" />
                     )}
                   </span>
                 </button>
               ))}
             </div>
+            <p className="mt-2.5 text-[10px] leading-relaxed text-white/35">
+              Today the download is the actual render ({activeVideo.resolution}).
+              720p and 1080p become selectable only when the PixVerse V6 provider
+              is connected; PixVerse V6 does not offer 4K.
+            </p>
           </div>
 
           <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">

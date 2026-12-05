@@ -84,18 +84,22 @@ export function createDemoVideo(input: {
   gradient: string;
   source?: DemoVideo["source"];
   motion?: DemoVideo["motion"];
+  provider?: DemoVideo["provider"];
   sizeLabel?: string;
+  /** Overrides the default label when the real output differs from it. */
+  resolution?: string;
 }): DemoVideo {
   const title =
     input.title?.trim() ||
     input.prompt.trim().split(/\s+/).slice(0, 6).join(" ") ||
     "Untitled video";
   const resolution =
-    input.aspect === "9:16"
+    input.resolution ??
+    (input.aspect === "9:16"
       ? "1080 × 1920"
       : input.aspect === "1:1"
         ? "1080 × 1080"
-        : "1920 × 1080";
+        : "1920 × 1080");
   const video: DemoVideo = {
     id: makeId(),
     title,
@@ -112,6 +116,7 @@ export function createDemoVideo(input: {
     sizeLabel: input.sizeLabel ?? `${(input.duration * 1.35 + 2.4).toFixed(1)} MB`,
     source: input.source ?? "demo",
     motion: input.motion,
+    provider: input.provider,
   };
   return addVideo(video);
 }
