@@ -41,9 +41,9 @@ export async function GET(request: Request) {
   const prompt = (searchParams.get("prompt") ?? "").trim();
   const aspect = searchParams.get("aspect") === "9:16" ? "9:16" : "16:9";
 
-  if (prompt.length < 8 || prompt.length > 400) {
+  if (prompt.length < 8 || prompt.length > 700) {
     return NextResponse.json(
-      { error: "Prompt must be between 8 and 400 characters." },
+      { error: "Prompt must be between 8 and 700 characters." },
       { status: 400 },
     );
   }

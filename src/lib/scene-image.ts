@@ -37,10 +37,15 @@ const STYLE_HINTS: Record<string, string> = {
   Fantasy: "fantasy concept art, epic scale, magical atmosphere, painterly",
 };
 
+/** Keep in sync with the API limit and the prompt textarea maxLength. */
+export const MAX_SCENE_PROMPT = 700;
+
 export function buildScenePrompt(prompt: string, style: string): string {
   const hint = STYLE_HINTS[style] ?? "";
-  const base = prompt.trim().replace(/\s+/g, " ").slice(0, 340);
-  return hint ? `${base}, ${hint}` : base;
+  const base = prompt.trim().replace(/\s+/g, " ");
+  const combined = hint ? `${base}, ${hint}` : base;
+  // Cap the final string (base + style hint) so it always fits the API bound.
+  return combined.slice(0, MAX_SCENE_PROMPT);
 }
 
 export async function generateSceneImage(input: {

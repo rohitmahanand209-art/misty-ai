@@ -47,6 +47,9 @@ const ASPECTS: { value: DemoVideo["aspect"]; label: string; hint: string }[] = [
   { value: "9:16", label: "9:16", hint: "Reels" },
 ];
 
+/** Keep in sync with MAX_SCENE_PROMPT and the scene-image API limit. */
+const MAX_PROMPT_LENGTH = 700;
+
 export function PromptStudio({
   mode = "text",
   defaultStyle = "Cinematic",
@@ -254,11 +257,14 @@ export function PromptStudio({
           }
           disabled={working}
           rows={compact ? 4 : 5}
+          maxLength={MAX_PROMPT_LENGTH}
           className="min-h-28 resize-none rounded-2xl border-white/10 bg-[#0d0a1d]/70 p-4 text-[15px] leading-relaxed text-white placeholder:text-white/30 focus-visible:border-violet-400/60 focus-visible:ring-violet-500/25 sm:min-h-32 sm:text-base"
           aria-label="Video prompt"
         />
         <div className="mt-2 flex items-center justify-between text-[11px] text-white/35">
-          <span>{prompt.trim().length} characters</span>
+          <span>
+            {prompt.trim().length}/{MAX_PROMPT_LENGTH} characters
+          </span>
           <span className="hidden sm:inline">
             Tip: mention camera, lighting and mood
           </span>

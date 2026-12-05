@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Film, Play } from "lucide-react";
 import type { DemoVideo } from "@/lib/demo-data";
 import { resolveSceneImage, resolveVideoBlob } from "@/lib/video-blobs";
@@ -39,6 +39,9 @@ export function VideoThumb({
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [posterUrl, setPosterUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
+  const [frameReady, setFrameReady] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const mediaId = video?.id;
 
@@ -48,6 +51,8 @@ export function VideoThumb({
     let createdPoster: string | null = null;
 
     setFailed(false);
+    setFrameReady(false);
+    setPlaying(false);
     setVideoUrl(null);
     setPosterUrl(null);
     if (!mediaId) return;
@@ -79,6 +84,13 @@ export function VideoThumb({
   const procedural = video?.source === "procedural";
   const expired = procedural && !playable;
 
+  function handlePlay() {
+    const element = videoRef.current;
+    if (!element) return;
+    element.muted = true;
+    void element.play().catch(() => {});
+  }
+
   return (
     <div
       className={cn(
@@ -87,28 +99,47 @@ export function VideoThumb({
         className,
       )}
       style={{
-        backgroundImage: playable
-          ? undefined
-          : posterUrl
-            ? `url("${posterUrl}")`
-            : background,
+        // Always keep a real poster/gradient behind the video so a slow or
+        // missing frame can never leave a bare gray surface.
+        backgroundImage: posterUrl ? `url("${posterUrl}")` : background,
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
     >
       {playable ? (
-        <video
-          src={videoUrl ?? undefined}
-          poster={posterUrl ?? undefined}
-          muted
-          playsInline
-          loop
-          autoPlay={!controls}
-          controls={controls}
-          preload="metadata"
-          onError={() => setFailed(true)}
-          className="absolute inset-0 size-full object-cover"
-        />
+        <>
+          <video
+            ref={videoRef}
+            src={videoUrl ?? undefined}
+            poster={posterUrl ?? undefined}
+            muted
+            playsInline
+            loop
+            autoPlay={!controls}
+            controls={controls}
+            preload="auto"
+            onLoadedData={() => setFrameReady(true)}
+            onCanPlay={() => setFrameReady(true)}
+            onPlaying={() => setPlaying(true)}
+            onPlay={() => setPlaying(true)}
+            onPause={() => setPlaying(false)}
+            onError={() => setFailed(true)}
+            className={cn(
+              "absolute inset-0 size-full object-cover transition-opacity duration-200",
+              frameReady ? "opacity-100" : "opacity-0",
+            )}
+          />
+          {controls && !playing && (
+            <button
+              type="button"
+              onClick={handlePlay}
+              aria-label="Play video"
+              className="absolute left-1/2 top-1/2 z-10 grid size-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-black/45 text-white backdrop-blur-sm transition hover:bg-black/60"
+            >
+              <Play className="ml-0.5 size-6 fill-white text-white" />
+            </button>
+          )}
+        </>
       ) : (
         <>
           {!posterUrl && (

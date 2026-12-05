@@ -27,6 +27,20 @@ export type ResolvedMedia = {
   size: number;
 };
 
+/**
+ * Some browsers can hand back a Blob whose `type` is empty even though the
+ * media is valid. A typeless blob URL can be rejected by <video> (gray surface,
+ * MediaError 4), so re-wrap it with the known MIME before creating a URL.
+ */
+function withMime(blob: Blob, mime: string, fallback: string): Blob {
+  if (blob.type) return blob;
+  try {
+    return new Blob([blob], { type: mime || fallback });
+  } catch {
+    return blob;
+  }
+}
+
 export function registerVideoBlob(id: string, blob: Blob) {
   const existing = registry.get(id);
   if (existing && !existing.remote) URL.revokeObjectURL(existing.url);
@@ -76,14 +90,19 @@ export async function resolveVideoBlob(
   if (!id) return null;
   const existing = registry.get(id);
   if (existing?.blob) {
-    return { blob: existing.blob, mime: existing.mime, size: existing.size };
+    return {
+      blob: withMime(existing.blob, existing.mime, "video/webm"),
+      mime: existing.mime,
+      size: existing.size,
+    };
   }
   if (existing?.remote) return null;
   const stored = await readVideoMedia(id);
   if (!stored) return null;
+  const mime = stored.blob.type || stored.mime || "video/webm";
   return {
-    blob: stored.blob,
-    mime: stored.blob.type || stored.mime || "video/webm",
+    blob: withMime(stored.blob, mime, "video/webm"),
+    mime,
     size: stored.blob.size,
   };
 }
