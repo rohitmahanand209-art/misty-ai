@@ -8,7 +8,6 @@ import {
   formatBytes,
   registerSceneImage,
   registerVideoBlob,
-  releaseVideoBlob,
 } from "@/lib/video-blobs";
 import {
   canRenderProcedurally,
@@ -75,10 +74,9 @@ export function useDemoGeneration(provider: GenerationProvider = "demo") {
     setRetryAfter(0);
     setCanFallback(false);
     setUsedSceneImage(false);
-    setResult((current) => {
-      if (current?.source === "procedural") releaseVideoBlob(current.id);
-      return null;
-    });
+    // Keep the rendered media alive (in memory + IndexedDB) so it is still
+    // playable from History after starting a new render.
+    setResult(null);
   }, [clear]);
 
   const runProcedural = useCallback(

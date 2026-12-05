@@ -28,6 +28,7 @@ import {
 } from "@/lib/demo-store";
 import { MODE_LABELS, type DemoVideo } from "@/lib/demo-data";
 import { detectCharacterAction } from "@/lib/motion-intent";
+import { forgetVideo } from "@/lib/video-blobs";
 
 const MODE_ROUTES: Record<DemoVideo["mode"], string> = {
   text: "/text-to-video",
@@ -113,6 +114,7 @@ export default function VideoDetailPage() {
 
   function handleDelete() {
     deleteVideo(video!.id);
+    void forgetVideo(video!.id);
     toast.success("Video deleted.");
     router.push("/my-videos");
   }
@@ -301,9 +303,9 @@ export default function VideoDetailPage() {
       <div className="mt-5 flex items-start gap-2.5 rounded-2xl border border-white/8 bg-white/[0.02] p-4 text-[12px] leading-relaxed text-white/40">
         <Info className="mt-0.5 size-4 shrink-0 text-violet-300" />
         <p>
-          This preview is a design placeholder — Misty AI is not generating real
-          video yet. The download page lets you export a demo poster and project
-          details so you can test the full flow.
+          {video.source === "procedural"
+            ? "The scene image is AI-generated and the video is rendered locally in your browser. The file is saved on this device, so the preview keeps playing after a reload. Nothing is uploaded."
+            : "This is a demo preview. Export a poster and the project details from the download page to test the full flow."}
         </p>
       </div>
 

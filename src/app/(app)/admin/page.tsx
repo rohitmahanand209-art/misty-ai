@@ -32,6 +32,7 @@ import {
   type DemoVideo,
   type VideoMode,
 } from "@/lib/demo-data";
+import { forgetVideo } from "@/lib/video-blobs";
 import { cn } from "@/lib/utils";
 
 const PLAN_STYLES: Record<DemoUser["plan"], string> = {
@@ -365,6 +366,7 @@ export default function AdminPage() {
                     <button
                       onClick={() => {
                         deleteVideo(video.id);
+                        void forgetVideo(video.id);
                         toast.success("Video deleted.");
                       }}
                       className="rounded-md p-1.5 text-white/30 hover:bg-rose-500/10 hover:text-rose-300"

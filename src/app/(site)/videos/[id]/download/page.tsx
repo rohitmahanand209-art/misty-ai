@@ -20,8 +20,9 @@ import { VideoThumb } from "@/components/video-thumb";
 import { getVideo } from "@/lib/demo-store";
 import {
   formatBytes,
-  getSceneImage,
   getVideoBlob,
+  resolveSceneImage,
+  resolveVideoBlob,
   videoExtension,
 } from "@/lib/video-blobs";
 import { MODE_LABELS, type DemoVideo } from "@/lib/demo-data";
@@ -72,9 +73,31 @@ export default function DownloadPage() {
   } | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+    let createdUrl: string | null = null;
+
     setVideo(getVideo(params.id) ?? null);
-    setClip(getVideoBlob(params.id) ?? null);
-    setReady(true);
+    setClip(null);
+
+    void (async () => {
+      const resolved = await resolveVideoBlob(params.id);
+      if (cancelled) return;
+      if (resolved) {
+        createdUrl = URL.createObjectURL(resolved.blob);
+        setClip({ url: createdUrl, mime: resolved.mime, size: resolved.size });
+      } else {
+        const remote = getVideoBlob(params.id);
+        if (remote?.remote) {
+          setClip({ url: remote.url, mime: remote.mime, size: remote.size });
+        }
+      }
+      setReady(true);
+    })();
+
+    return () => {
+      cancelled = true;
+      if (createdUrl) URL.revokeObjectURL(createdUrl);
+    };
   }, [params.id]);
 
   if (!ready) {
@@ -115,15 +138,16 @@ export default function DownloadPage() {
       return;
     }
 
-    const scene = getSceneImage(activeVideo.id);
+    const scene = await resolveSceneImage(activeVideo.id);
     let paintedScene = false;
     if (scene) {
+      const sceneUrl = URL.createObjectURL(scene.blob);
       try {
         const image = await new Promise<HTMLImageElement>((resolve, reject) => {
           const element = new Image();
           element.onload = () => resolve(element);
           element.onerror = () => reject(new Error("poster image failed"));
-          element.src = scene.url;
+          element.src = sceneUrl;
         });
         const scale = Math.max(width / image.width, height / image.height);
         const drawW = image.width * scale;
@@ -138,6 +162,8 @@ export default function DownloadPage() {
         paintedScene = true;
       } catch {
         paintedScene = false;
+      } finally {
+        URL.revokeObjectURL(sceneUrl);
       }
     }
 
@@ -487,7 +513,7 @@ export default function DownloadPage() {
                     detectCharacterAction(activeVideo.prompt)
                       ? ` Your prompt asks the subject to ${detectCharacterAction(activeVideo.prompt)}, but its legs, body and head stay still.`
                       : ""
-                  } The file lives only in this session.`
+                  } The file is saved on this device so it survives a reload, and is never uploaded.`
                 : "This is a demo download. Poster and project files are generated in your browser; no real video is rendered and no paid API is used."}
             </p>
           </div>

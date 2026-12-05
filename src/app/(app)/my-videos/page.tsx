@@ -25,6 +25,7 @@ import {
   type DemoVideo,
   type VideoMode,
 } from "@/lib/demo-data";
+import { forgetVideo } from "@/lib/video-blobs";
 import { cn } from "@/lib/utils";
 
 const FILTERS: { id: VideoMode | "all"; label: string }[] = [
@@ -64,6 +65,7 @@ export default function MyVideosPage() {
 
   function handleDelete(id: string) {
     deleteVideo(id);
+    void forgetVideo(id);
     setConfirmId(null);
     toast.success("Video removed from your library.");
   }

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Film, Play } from "lucide-react";
 import type { DemoVideo } from "@/lib/demo-data";
-import { getSceneImage, getVideoBlob } from "@/lib/video-blobs";
+import { resolveSceneImage, resolveVideoBlob } from "@/lib/video-blobs";
 import { cn } from "@/lib/utils";
 
 const ASPECT_CLASS: Record<DemoVideo["aspect"], string> = {
@@ -37,12 +37,47 @@ export function VideoThumb({
     video?.gradient ??
     "linear-gradient(135deg,#7c3aed 0%,#4f46e5 50%,#0ea5e9 100%)";
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
-  const [hasScene, setHasScene] = useState(false);
+  const [posterUrl, setPosterUrl] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  const mediaId = video?.id;
 
   useEffect(() => {
-    setVideoUrl(getVideoBlob(video?.id)?.url ?? null);
-    setHasScene(Boolean(getSceneImage(video?.id)));
-  }, [video?.id]);
+    let cancelled = false;
+    let createdVideo: string | null = null;
+    let createdPoster: string | null = null;
+
+    setFailed(false);
+    setVideoUrl(null);
+    setPosterUrl(null);
+    if (!mediaId) return;
+
+    void (async () => {
+      const [clip, still] = await Promise.all([
+        resolveVideoBlob(mediaId),
+        resolveSceneImage(mediaId),
+      ]);
+      if (cancelled) return;
+      if (still) {
+        createdPoster = URL.createObjectURL(still.blob);
+        setPosterUrl(createdPoster);
+      }
+      if (clip) {
+        createdVideo = URL.createObjectURL(clip.blob);
+        setVideoUrl(createdVideo);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      if (createdVideo) URL.revokeObjectURL(createdVideo);
+      if (createdPoster) URL.revokeObjectURL(createdPoster);
+    };
+  }, [mediaId]);
+
+  const playable = Boolean(videoUrl) && !failed;
+  const procedural = video?.source === "procedural";
+  const expired = procedural && !playable;
 
   return (
     <div
@@ -51,40 +86,63 @@ export function VideoThumb({
         ASPECT_CLASS[resolvedAspect],
         className,
       )}
-      style={{ backgroundImage: videoUrl ? undefined : background }}
+      style={{
+        backgroundImage: playable
+          ? undefined
+          : posterUrl
+            ? `url("${posterUrl}")`
+            : background,
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+      }}
     >
-      {videoUrl ? (
+      {playable ? (
         <video
-          src={videoUrl}
+          src={videoUrl ?? undefined}
+          poster={posterUrl ?? undefined}
           muted
           playsInline
           loop
           autoPlay={!controls}
           controls={controls}
           preload="metadata"
+          onError={() => setFailed(true)}
           className="absolute inset-0 size-full object-cover"
         />
       ) : (
         <>
-          <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(255,255,255,.18)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.18)_1px,transparent_1px)] [background-size:28px_28px]" />
+          {!posterUrl && (
+            <div className="absolute inset-0 opacity-40 [background-image:linear-gradient(to_right,rgba(255,255,255,.18)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.18)_1px,transparent_1px)] [background-size:28px_28px]" />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent" />
           <div className="absolute inset-0 grid place-items-center">
-            <span
-              className={cn(
-                "grid size-12 place-items-center rounded-full border border-white/30 bg-white/15 backdrop-blur-sm transition",
-                interactive && "group-hover:scale-110 group-hover:bg-white/25",
+            <div className="flex flex-col items-center gap-1.5">
+              <span
+                className={cn(
+                  "grid size-12 place-items-center rounded-full border border-white/30 bg-white/15 backdrop-blur-sm transition",
+                  interactive && "group-hover:scale-110 group-hover:bg-white/25",
+                )}
+              >
+                {expired ? (
+                  <Film className="size-5 text-white/85" />
+                ) : (
+                  <Play className="ml-0.5 size-5 fill-white text-white" />
+                )}
+              </span>
+              {expired && (
+                <span className="rounded-full bg-black/45 px-2 py-0.5 text-[10px] font-medium text-white/85 backdrop-blur-sm">
+                  Render expired
+                </span>
               )}
-            >
-              <Play className="ml-0.5 size-5 fill-white text-white" />
-            </span>
+            </div>
           </div>
         </>
       )}
       <div className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-black/35 px-2 py-1 text-[10px] font-medium uppercase tracking-wide text-white/85 backdrop-blur-sm">
         <Film className="size-3" />
-        {video?.source === "procedural"
-          ? videoUrl
-            ? hasScene
+        {procedural
+          ? playable
+            ? posterUrl
               ? "AI still · simulated motion"
               : "Abstract render"
             : "Render expired"
