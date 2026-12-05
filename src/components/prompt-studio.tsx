@@ -38,6 +38,7 @@ import {
 } from "@/lib/demo-data";
 import { getVideos, subscribeStore } from "@/lib/demo-store";
 import { detectCharacterAction } from "@/lib/motion-intent";
+import { isProviderConfigured, listProviders } from "@/lib/video-providers";
 import { VideoThumb } from "@/components/video-thumb";
 import { cn } from "@/lib/utils";
 
@@ -207,6 +208,40 @@ export function PromptStudio({
             {provider === "procedural" ? "AI scene render" : "Demo mode"}
           </span>
         </div>
+      </div>
+
+      <div className="relative mt-3 flex flex-wrap items-center gap-2 text-[10px]">
+        <span className="font-medium uppercase tracking-wider text-white/35">
+          Engine
+        </span>
+        {listProviders().map((item) => {
+          const ready = isProviderConfigured(item);
+          const active = item.id === "procedural";
+          return (
+            <span
+              key={item.id}
+              title={item.notes}
+              aria-disabled={!ready}
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-medium",
+                active
+                  ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200/90"
+                  : "border-white/10 bg-white/[0.03] text-white/40",
+              )}
+            >
+              <span
+                className={cn(
+                  "size-1.5 rounded-full",
+                  active ? "bg-emerald-300" : "bg-white/25",
+                )}
+              />
+              {item.name}
+              {!ready && (
+                <span className="text-amber-200/70">· Requires API setup</span>
+              )}
+            </span>
+          );
+        })}
       </div>
 
       <div className="relative mt-4">

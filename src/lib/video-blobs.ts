@@ -4,6 +4,8 @@ type StoredBlob = {
   url: string;
   mime: string;
   size: number;
+  /** True for a hosted provider's remote MP4 URL; false for a local blob. */
+  remote?: boolean;
 };
 
 const registry = new Map<string, StoredBlob>();
@@ -11,11 +13,31 @@ const sceneRegistry = new Map<string, StoredBlob>();
 
 export function registerVideoBlob(id: string, blob: Blob) {
   const existing = registry.get(id);
-  if (existing) URL.revokeObjectURL(existing.url);
+  if (existing && !existing.remote) URL.revokeObjectURL(existing.url);
   registry.set(id, {
     url: URL.createObjectURL(blob),
     mime: blob.type || "video/webm",
     size: blob.size,
+    remote: false,
+  });
+}
+
+/**
+ * Registers a remote video URL returned by a hosted provider (e.g. a PixVerse
+ * MP4). The URL is used as-is and never revoked, because it is not an object
+ * URL. Blob-based playback and downloads keep working unchanged.
+ */
+export function registerRemoteVideo(
+  id: string,
+  input: { url: string; mime?: string; size?: number },
+) {
+  const existing = registry.get(id);
+  if (existing && !existing.remote) URL.revokeObjectURL(existing.url);
+  registry.set(id, {
+    url: input.url,
+    mime: input.mime ?? "video/mp4",
+    size: input.size ?? 0,
+    remote: true,
   });
 }
 
@@ -27,7 +49,7 @@ export function getVideoBlob(id: string | undefined | null): StoredBlob | undefi
 export function releaseVideoBlob(id: string) {
   const existing = registry.get(id);
   if (existing) {
-    URL.revokeObjectURL(existing.url);
+    if (!existing.remote) URL.revokeObjectURL(existing.url);
     registry.delete(id);
   }
 }

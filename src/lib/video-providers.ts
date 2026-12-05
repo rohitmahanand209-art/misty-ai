@@ -242,3 +242,112 @@ export function exportQualityOptions(aspect: "16:9" | "9:16" | "1:1"): QualityOp
 
   return [actual, ...planned];
 }
+
+/* ------------------------------------------------------------------ *
+ * Provider execution interface (preparation only)
+ *
+ * These types describe how a hosted provider will be driven once it is
+ * connected. Nothing here performs a network call or charges money. The
+ * procedural renderer stays the default; PixVerse V6 remains `planned`.
+ * ------------------------------------------------------------------ */
+
+export type VideoJobState = "queued" | "processing" | "completed" | "failed";
+
+export type VideoProviderErrorCode =
+  | "provider_not_configured"
+  | "invalid_request"
+  | "rate_limited"
+  | "timeout"
+  | "content_policy"
+  | "upstream_error"
+  | "cancelled"
+  | "job_not_found";
+
+export class VideoProviderError extends Error {
+  code: VideoProviderErrorCode;
+  retryAfterSeconds?: number;
+
+  constructor(
+    code: VideoProviderErrorCode,
+    message: string,
+    retryAfterSeconds?: number,
+  ) {
+    super(message);
+    this.name = "VideoProviderError";
+    this.code = code;
+    this.retryAfterSeconds = retryAfterSeconds;
+  }
+}
+
+export type VideoGenerationRequest = {
+  prompt: string;
+  imageUrl?: string;
+  aspect: "16:9" | "9:16";
+  durationSeconds: number;
+  quality: VideoQuality;
+  audio: boolean;
+};
+
+export type VideoJobResult = {
+  url: string;
+  mime: string;
+  size?: number;
+};
+
+export type VideoJob = {
+  id: string;
+  provider: VideoProviderId;
+  state: VideoJobState;
+  /** 0–100. */
+  progress: number;
+  createdAt: number;
+  updatedAt: number;
+  result?: VideoJobResult;
+  error?: {
+    code: VideoProviderErrorCode;
+    message: string;
+    retryAfterSeconds?: number;
+  };
+};
+
+/**
+ * A hosted provider implements this. The adapter owns the upstream call; the
+ * route only validates and delegates. Stubs that are not configured must
+ * reject with `provider_not_configured` and never touch the network.
+ */
+export type VideoProviderAdapter = {
+  id: VideoProviderId;
+  /** True only when the provider is fully wired (key present + enabled). */
+  isConfigured(): boolean;
+  submit(request: VideoGenerationRequest): Promise<VideoJob>;
+  getJob(jobId: string): Promise<VideoJob>;
+};
+
+/** A provider is usable today only when it is available and needs no key. */
+export function isProviderConfigured(provider: VideoProvider): boolean {
+  return provider.status === "available" && !provider.requiresApiKey;
+}
+
+export function providerSetupLabel(provider: VideoProvider): string {
+  return isProviderConfigured(provider) ? "Ready" : "Requires API setup";
+}
+
+/**
+ * Pure cost estimate from the registry rates. Returns null when the provider
+ * does not support the quality or has no price for it. This never bills
+ * anyone — it only tells the UI what a render would cost.
+ */
+export function estimateVideoCostUsd(
+  provider: VideoProvider,
+  quality: VideoQuality,
+  durationSeconds: number,
+  audio = false,
+): number | null {
+  const capability = getQuality(provider, quality);
+  if (!capability || !capability.supported) return null;
+  const rate = audio
+    ? capability.pricePerSecondWithAudioUsd
+    : capability.pricePerSecondUsd;
+  if (rate === undefined) return null;
+  return Math.round(rate * durationSeconds * 100) / 100;
+}
