@@ -281,6 +281,22 @@ type DepthLayers = {
 
 const LAYER_SCALE = 1.25;
 
+/**
+ * A mask is only trusted for micro-motion when the saliency heuristic produced
+ * finite, in-range values. Otherwise we fall back to the plain camera move so a
+ * bad mask can never distort the subject.
+ */
+function isAnalysisUsable(analysis: SceneAnalysis): boolean {
+  const inRange = (v: number, min: number, max: number) =>
+    Number.isFinite(v) && v >= min && v <= max;
+  return (
+    inRange(analysis.cx, 0, 1) &&
+    inRange(analysis.cy, 0, 1) &&
+    inRange(analysis.rx, 0.05, 0.6) &&
+    inRange(analysis.ry, 0.05, 0.6)
+  );
+}
+
 type Particle = {
   kind: "glow" | "leaf" | "butterfly";
   depth: number;
@@ -827,15 +843,46 @@ function drawImageScene(
     const subjectZoom = zoom * 1.014;
     const subjectPanX = camX * 1.15 + Math.sin(elapsed * 1.45) * width * 0.0022;
     const subjectPanY = camY * 1.15 + Math.cos(elapsed * 1.2) * height * 0.0018;
-    const subject = drawDepthLayer(
-      ctx,
-      layers.subject,
-      width,
-      height,
-      subjectZoom,
-      subjectPanX,
-      subjectPanY,
-    );
+
+    let subjectRect: { dx: number; dy: number; drawW: number; drawH: number };
+    if (isAnalysisUsable(analysis)) {
+      // Very subtle simulated breathing + natural sway, applied only inside the
+      // feathered subject plate and pivoted on the subject centre so identity,
+      // face and body size stay intact. Frequencies complete whole cycles over
+      // the clip, so the motion is smooth and loop-friendly.
+      const drawW = width * subjectZoom;
+      const drawH = height * subjectZoom;
+      const dx = (width - drawW) / 2 + subjectPanX;
+      const dy = (height - drawH) / 2 + subjectPanY;
+      const pivotX = dx + analysis.cx * drawW;
+      const pivotY = dy + analysis.cy * drawH;
+
+      const cycle = (elapsed / Math.max(0.001, duration)) * Math.PI * 2;
+      const breath = Math.sin(cycle * 2) * 0.005;
+      const swayRad = Math.sin(cycle * 1 + 0.7) * 0.004;
+      const swayX = Math.sin(cycle * 1 + 0.2) * width * 0.0012;
+
+      ctx.save();
+      ctx.translate(pivotX + swayX, pivotY);
+      ctx.rotate(swayRad);
+      ctx.scale(1 + breath, 1 + breath);
+      ctx.translate(-pivotX, -pivotY);
+      ctx.drawImage(layers.subject, dx, dy, drawW, drawH);
+      ctx.restore();
+      subjectRect = { dx, dy, drawW, drawH };
+    } else {
+      // Mask not usable: keep the plain subject plate move (no micro-motion).
+      subjectRect = drawDepthLayer(
+        ctx,
+        layers.subject,
+        width,
+        height,
+        subjectZoom,
+        subjectPanX,
+        subjectPanY,
+      );
+    }
+    const subject = subjectRect;
 
     const fgZoom = zoom * 1.05;
     const fgPanX = camX * 1.85 + Math.sin(elapsed * 0.9 + 1.3) * width * 0.003;
