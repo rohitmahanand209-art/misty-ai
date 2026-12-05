@@ -298,7 +298,7 @@ function isAnalysisUsable(analysis: SceneAnalysis): boolean {
 }
 
 type Particle = {
-  kind: "glow" | "leaf" | "butterfly";
+  kind: "glow" | "leaf" | "butterfly" | "bokeh";
   depth: number;
   x: number;
   y: number;
@@ -324,6 +324,30 @@ function makeRng(seed: number) {
 }
 
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+
+/**
+ * Rough device power signal. Returns a 0.55–1 multiplier used to trim the
+ * particle budget on weak or memory-constrained Android phones. Never returns
+ * less than 0.55 so the scene still keeps some atmosphere.
+ */
+function particleBudget(): number {
+  if (typeof navigator === "undefined") return 1;
+  let scale = 1;
+  const mem = (navigator as Navigator & { deviceMemory?: number }).deviceMemory;
+  if (typeof mem === "number" && mem > 0 && mem <= 4) scale = Math.min(scale, 0.7);
+  const cores = navigator.hardwareConcurrency;
+  if (typeof cores === "number" && cores > 0 && cores <= 4) scale = Math.min(scale, 0.75);
+  if (typeof window !== "undefined" && window.matchMedia) {
+    try {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        scale = Math.min(scale, 0.55);
+      }
+    } catch {
+      // ignore unsupported query
+    }
+  }
+  return Math.max(0.55, scale);
+}
 
 /**
  * Cheap saliency heuristic: saturation plus local edge contrast, biased toward
@@ -403,7 +427,8 @@ function analyzeScene(image: SceneSource): SceneAnalysis {
 function createParticles(seed: number, aspect: ProceduralAspect): Particle[] {
   const rng = makeRng(seed ^ 0x9e3779b9);
   const particles: Particle[] = [];
-  const count = aspect === "9:16" ? 34 : 40;
+  const base = aspect === "9:16" ? 34 : 40;
+  const count = Math.round(base * particleBudget());
 
   for (let i = 0; i < count; i += 1) {
     const roll = rng();
@@ -432,6 +457,38 @@ function createParticles(seed: number, aspect: ProceduralAspect): Particle[] {
             ? 0.66 + rng() * 0.3
             : 0.62 + rng() * 0.3,
       speed: 0.5 + rng() * 0.9,
+    });
+  }
+  return particles;
+}
+
+/**
+ * A small, separate set of near-camera bokeh discs. Kept intentionally sparse:
+ * they add cinematic depth without crowding the frame or the CPU. The set is
+ * skipped on the weakest devices (budget < 0.6).
+ */
+function createForegroundParticles(seed: number, aspect: ProceduralAspect): Particle[] {
+  const budget = particleBudget();
+  if (budget < 0.6) return [];
+  const base = aspect === "9:16" ? 5 : 7;
+  const count = Math.max(2, Math.round(base * budget));
+  const rng = makeRng(seed ^ 0x85ebca6b);
+  const particles: Particle[] = [];
+
+  for (let i = 0; i < count; i += 1) {
+    particles.push({
+      kind: "bokeh",
+      depth: 0.86 + rng() * 0.14,
+      x: rng(),
+      y: 0.12 + rng() * 0.76,
+      driftX: (rng() - 0.5) * 0.03,
+      driftY: -0.01 - rng() * 0.016,
+      size: 0.045 + rng() * 0.035,
+      phase: rng() * Math.PI * 2,
+      spin: 0,
+      hue: 190 + rng() * 130,
+      alpha: 0.13 + rng() * 0.12,
+      speed: 0.4 + rng() * 0.45,
     });
   }
   return particles;
@@ -533,6 +590,23 @@ function paintButterflySprite(ctx: CanvasRenderingContext2D, hue: number) {
   ctx.restore();
 }
 
+/**
+ * Out-of-focus bokeh disc: a soft filled circle with a slightly brighter rim,
+ * painted once into a cached sprite so no per-frame gradients are built.
+ */
+function paintBokehSprite(ctx: CanvasRenderingContext2D, hue: number) {
+  const r = SPRITE_SIZE / 2;
+  const body = ctx.createRadialGradient(r, r, 0, r, r, r);
+  body.addColorStop(0, `hsla(${hue} 60% 82% / 0.10)`);
+  body.addColorStop(0.72, `hsla(${hue} 62% 78% / 0.16)`);
+  body.addColorStop(0.9, `hsla(${hue} 64% 84% / 0.2)`);
+  body.addColorStop(1, `hsla(${hue} 60% 80% / 0)`);
+  ctx.fillStyle = body;
+  ctx.beginPath();
+  ctx.arc(r, r, r, 0, Math.PI * 2);
+  ctx.fill();
+}
+
 function getParticleSprite(
   kind: Particle["kind"],
   hue: number,
@@ -551,10 +625,12 @@ function getParticleSprite(
 
   if (kind === "glow") paintGlowSprite(baseCtx, bucket);
   else if (kind === "leaf") paintLeafSprite(baseCtx, bucket);
+  else if (kind === "bokeh") paintBokehSprite(baseCtx, bucket);
   else paintButterflySprite(baseCtx, bucket);
 
   let sprite = base;
-  if (blurred) {
+  // Bokeh is already soft; skip the extra blur pass to keep it cheap.
+  if (blurred && kind !== "bokeh") {
     const soft = document.createElement("canvas");
     soft.width = SPRITE_SIZE;
     soft.height = SPRITE_SIZE;
@@ -603,12 +679,18 @@ function drawParticles(
     const twinkle = 0.72 + 0.28 * Math.sin(elapsed * 1.7 * particle.speed + particle.phase);
 
     // Fade foreground particles that drift across the subject, so nothing
-    // obscures the main subject's face/body. Smooth, so no popping.
+    // obscures the main subject's face/body. Smooth, so no popping. Bokeh
+    // discs fade out earlier and harder so they never cover the subject.
     const inSubject = Math.hypot(
       (x - subject.cx) / Math.max(1, subject.rx),
       (y - subject.cy) / Math.max(1, subject.ry),
     );
-    const avoid = particle.depth > 0.55 ? clamp01((inSubject - 0.85) / 0.5) : 1;
+    const avoid =
+      particle.kind === "bokeh"
+        ? clamp01((inSubject - 1.15) / 0.6)
+        : particle.depth > 0.55
+          ? clamp01((inSubject - 0.85) / 0.5)
+          : 1;
 
     const alpha = particle.alpha * twinkle * (0.62 + particle.depth * 0.38) * avoid;
     if (alpha < 0.02) continue;
@@ -619,7 +701,10 @@ function drawParticles(
     let rotation = 0;
     let squash = 1;
     let halfExtent = size;
-    if (particle.kind === "glow") {
+    if (particle.kind === "bokeh") {
+      // Large, soft, no rotation — reads as an out-of-focus foreground light.
+      halfExtent = size * 1.15;
+    } else if (particle.kind === "glow") {
       halfExtent = size * 2.6 * (SPRITE_EXTENT / (SPRITE_SIZE / 2));
     } else if (particle.kind === "leaf") {
       rotation =
@@ -811,6 +896,7 @@ function drawImageScene(
   analysis: SceneAnalysis,
   particles: Particle[],
   layers: DepthLayers | null = null,
+  foreground: Particle[] = [],
 ) {
   const t = clamp01(elapsed / Math.max(0.001, duration));
   const smooth = t * t * (3 - 2 * t);
@@ -964,6 +1050,18 @@ function drawImageScene(
   ctx.fillStyle = vignette;
   ctx.fillRect(0, 0, width, height);
 
+  // Cinematic near-camera bokeh, drawn on top so it reads as foreground. It
+  // moves faster than the background (higher parallax) and fades out over the
+  // subject, so the subject is never covered.
+  if (foreground.length > 0) {
+    drawParticles(ctx, foreground, elapsed, width, height, camX, camY, {
+      cx: centreX,
+      cy: centreY,
+      rx: radiusX * 1.15,
+      ry: radiusY * 1.15,
+    });
+  }
+
   const fade = Math.min(1, elapsed / 0.5, (duration - elapsed) / 0.5);
   if (fade < 1) {
     ctx.fillStyle = `rgba(0,0,0,${Math.max(0, 1 - Math.max(0, fade))})`;
@@ -1000,6 +1098,7 @@ export async function renderProceduralVideo(
   const sceneImage = input.image ? await loadSceneBitmap(input.image) : null;
   const analysis = sceneImage ? analyzeScene(sceneImage) : null;
   const particles = sceneImage ? createParticles(seed, aspect) : [];
+  const foreground = sceneImage ? createForegroundParticles(seed, aspect) : [];
   const layers =
     sceneImage && analysis ? buildDepthLayers(sceneImage, width, height, analysis) : null;
 
@@ -1016,6 +1115,7 @@ export async function renderProceduralVideo(
         analysis,
         particles,
         layers,
+        foreground,
       );
     } else {
       drawScene(ctx, width, height, elapsed, duration, seed);
