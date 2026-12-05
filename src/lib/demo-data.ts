@@ -378,7 +378,7 @@ export const PLANS: {
     features: [
       "300 videos every month",
       "10-second clips",
-      "4K demo renders (coming soon)",
+      "1080p demo renders",
       "5 team seats",
       "Brand presets and style memory",
       "Commercial usage licence",

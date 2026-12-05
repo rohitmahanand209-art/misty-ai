@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils";
 const COMPARISON: { feature: string; values: [string, string, string, string] }[] = [
   { feature: "Videos included", values: ["5 / day", "30 / month", "100 / month", "300 / month"] },
   { feature: "Video length", values: ["10s each", "10s each", "10s each", "10s each"] },
-  { feature: "Export quality", values: ["720p", "1080p", "1080p", "4K (soon)"] },
+  { feature: "Export quality", values: ["720p", "1080p", "1080p", "1080p"] },
   { feature: "Watermark", values: ["Yes", "No", "No", "No"] },
   { feature: "Hindi + English voice", values: ["English", "Both", "Both", "Both"] },
   { feature: "Image to video", values: ["—", "Yes", "Yes", "Yes"] },
