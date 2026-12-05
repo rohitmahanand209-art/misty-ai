@@ -265,6 +265,22 @@ type SceneAnalysis = {
   ry: number;
 };
 
+/**
+ * Pre-rendered depth plates derived from the single source image. Built once
+ * per render (never per frame) so per-frame cost stays close to the old
+ * single-image path. The subject plate keeps full sharpness so the subject's
+ * identity and size are unchanged; only the far/near plates are softened.
+ */
+type DepthLayers = {
+  bg: HTMLCanvasElement;
+  subject: HTMLCanvasElement;
+  fg: HTMLCanvasElement;
+  width: number;
+  height: number;
+};
+
+const LAYER_SCALE = 1.25;
+
 type Particle = {
   kind: "glow" | "leaf" | "butterfly";
   depth: number;
@@ -632,6 +648,119 @@ function drawImageLayer(
   return { dx, dy, drawW, drawH };
 }
 
+function paintCover(
+  ctx: CanvasRenderingContext2D,
+  image: SceneSource,
+  width: number,
+  height: number,
+  blurPx: number,
+) {
+  ctx.save();
+  if (blurPx > 0) ctx.filter = `blur(${blurPx}px)`;
+  const scale = Math.max(width / image.width, height / image.height);
+  const drawW = image.width * scale;
+  const drawH = image.height * scale;
+  ctx.drawImage(image, (width - drawW) / 2, (height - drawH) / 2, drawW, drawH);
+  ctx.restore();
+}
+
+/**
+ * Build the three depth plates once. Returns null on any failure so the caller
+ * can fall back to the original single-image renderer.
+ */
+function buildDepthLayers(
+  image: SceneSource,
+  width: number,
+  height: number,
+  analysis: SceneAnalysis,
+): DepthLayers | null {
+  try {
+    const lw = Math.max(2, Math.round(width * LAYER_SCALE));
+    const lh = Math.max(2, Math.round(height * LAYER_SCALE));
+    const make = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = lw;
+      canvas.height = lh;
+      return canvas;
+    };
+
+    const bgCanvas = make();
+    const bgCtx = bgCanvas.getContext("2d");
+    if (!bgCtx) return null;
+    bgCtx.imageSmoothingEnabled = true;
+    bgCtx.imageSmoothingQuality = "high";
+    paintCover(bgCtx, image, lw, lh, 0.7);
+    bgCtx.fillStyle = "rgba(0,0,0,0.06)";
+    bgCtx.fillRect(0, 0, lw, lh);
+
+    const subjectCanvas = make();
+    const sCtx = subjectCanvas.getContext("2d");
+    if (!sCtx) return null;
+    sCtx.imageSmoothingEnabled = true;
+    sCtx.imageSmoothingQuality = "high";
+    paintCover(sCtx, image, lw, lh, 0);
+    const scx = analysis.cx * lw;
+    const scy = analysis.cy * lh;
+    const srx = Math.max(1, analysis.rx * lw);
+    const sry = Math.max(1, analysis.ry * lh);
+    sCtx.save();
+    sCtx.globalCompositeOperation = "destination-in";
+    sCtx.translate(scx, scy);
+    sCtx.scale(1, sry / srx);
+    const mask = sCtx.createRadialGradient(0, 0, 0, 0, 0, srx * 1.32);
+    mask.addColorStop(0, "rgba(0,0,0,1)");
+    mask.addColorStop(0.74, "rgba(0,0,0,1)");
+    mask.addColorStop(1, "rgba(0,0,0,0)");
+    sCtx.fillStyle = mask;
+    sCtx.fillRect(-lw * 4, -lh * 4, lw * 8, lh * 8);
+    sCtx.restore();
+
+    const fgCanvas = make();
+    const fCtx = fgCanvas.getContext("2d");
+    if (!fCtx) return null;
+    fCtx.imageSmoothingEnabled = true;
+    fCtx.imageSmoothingQuality = "high";
+    paintCover(fCtx, image, lw, lh, Math.min(10, Math.max(4, Math.min(width, height) * 0.012)));
+    const fgMask = fCtx.createRadialGradient(
+      lw / 2,
+      lh / 2,
+      Math.min(lw, lh) * 0.2,
+      lw / 2,
+      lh / 2,
+      Math.max(lw, lh) * 0.62,
+    );
+    fgMask.addColorStop(0, "rgba(0,0,0,0)");
+    fgMask.addColorStop(0.5, "rgba(0,0,0,0)");
+    fgMask.addColorStop(1, "rgba(0,0,0,0.5)");
+    fCtx.save();
+    fCtx.globalCompositeOperation = "destination-in";
+    fCtx.fillStyle = fgMask;
+    fCtx.fillRect(0, 0, lw, lh);
+    fCtx.restore();
+
+    return { bg: bgCanvas, subject: subjectCanvas, fg: fgCanvas, width: lw, height: lh };
+  } catch {
+    return null;
+  }
+}
+
+function drawDepthLayer(
+  ctx: CanvasRenderingContext2D,
+  layer: HTMLCanvasElement,
+  width: number,
+  height: number,
+  zoom: number,
+  panX: number,
+  panY: number,
+) {
+  const drawW = width * zoom;
+  const drawH = height * zoom;
+  const dx = (width - drawW) / 2 + panX;
+  const dy = (height - drawH) / 2 + panY;
+  ctx.drawImage(layer, dx, dy, drawW, drawH);
+  return { dx, dy, drawW, drawH };
+}
+
 async function loadSceneBitmap(blob: Blob): Promise<SceneSource | null> {
   try {
     if (typeof createImageBitmap === "function") {
@@ -665,6 +794,7 @@ function drawImageScene(
   seed: number,
   analysis: SceneAnalysis,
   particles: Particle[],
+  layers: DepthLayers | null = null,
 ) {
   const t = clamp01(elapsed / Math.max(0.001, duration));
   const smooth = t * t * (3 - 2 * t);
@@ -683,41 +813,76 @@ function drawImageScene(
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = "high";
 
-  // Far plane: background moves less than the camera (parallax).
-  const bg = drawImageLayer(ctx, image, width, height, zoom, camX * 0.62, camY * 0.62);
+  let centreX: number;
+  let centreY: number;
+  let radiusX: number;
+  let radiusY: number;
 
-  // Mid plane: a feathered ellipse around the most salient region drifts a
-  // little more than the background, creating depth separation.
-  const subjectZoom = zoom * 1.014;
-  const subjectPanX = camX * 1.24 + Math.sin(elapsed * 1.45) * width * 0.0022;
-  const subjectPanY = camY * 1.24 + Math.cos(elapsed * 1.2) * height * 0.0018;
-  const subjectScale = Math.max(width / image.width, height / image.height) * subjectZoom;
-  const subjectW = image.width * subjectScale;
-  const subjectH = image.height * subjectScale;
-  const subjectDx = (width - subjectW) / 2 + subjectPanX;
-  const subjectDy = (height - subjectH) / 2 + subjectPanY;
+  if (layers) {
+    // Three depth plates move at different rates: far background slowest,
+    // subject at mid rate (unchanged scale so identity/size are preserved),
+    // foreground blur frame fastest. All share the same smooth dolly + drift.
+    drawDepthLayer(ctx, layers.bg, width, height, zoom, camX * 0.55, camY * 0.55);
 
-  const centreX = bg.dx + analysis.cx * bg.drawW;
-  const centreY = bg.dy + analysis.cy * bg.drawH;
-  const radiusX = analysis.rx * bg.drawW;
-  const radiusY = analysis.ry * bg.drawH;
+    const subjectZoom = zoom * 1.014;
+    const subjectPanX = camX * 1.15 + Math.sin(elapsed * 1.45) * width * 0.0022;
+    const subjectPanY = camY * 1.15 + Math.cos(elapsed * 1.2) * height * 0.0018;
+    const subject = drawDepthLayer(
+      ctx,
+      layers.subject,
+      width,
+      height,
+      subjectZoom,
+      subjectPanX,
+      subjectPanY,
+    );
 
-  ctx.save();
-  const feather = [
-    { grow: 1.26, alpha: 0.14 },
-    { grow: 1.13, alpha: 0.3 },
-    { grow: 1.0, alpha: 1 },
-  ];
-  for (const layer of feather) {
+    const fgZoom = zoom * 1.05;
+    const fgPanX = camX * 1.85 + Math.sin(elapsed * 0.9 + 1.3) * width * 0.003;
+    const fgPanY = camY * 1.85 + Math.cos(elapsed * 0.8 + 0.7) * height * 0.0025;
+    drawDepthLayer(ctx, layers.fg, width, height, fgZoom, fgPanX, fgPanY);
+
+    centreX = subject.dx + analysis.cx * subject.drawW;
+    centreY = subject.dy + analysis.cy * subject.drawH;
+    radiusX = analysis.rx * subject.drawW;
+    radiusY = analysis.ry * subject.drawH;
+  } else {
+    // Legacy single-image fallback: background plate plus a feathered ellipse
+    // around the most salient region. Kept intact for browsers where the depth
+    // plates could not be built.
+    const bg = drawImageLayer(ctx, image, width, height, zoom, camX * 0.62, camY * 0.62);
+
+    const subjectZoom = zoom * 1.014;
+    const subjectPanX = camX * 1.24 + Math.sin(elapsed * 1.45) * width * 0.0022;
+    const subjectPanY = camY * 1.24 + Math.cos(elapsed * 1.2) * height * 0.0018;
+    const subjectScale = Math.max(width / image.width, height / image.height) * subjectZoom;
+    const subjectW = image.width * subjectScale;
+    const subjectH = image.height * subjectScale;
+    const subjectDx = (width - subjectW) / 2 + subjectPanX;
+    const subjectDy = (height - subjectH) / 2 + subjectPanY;
+
+    centreX = bg.dx + analysis.cx * bg.drawW;
+    centreY = bg.dy + analysis.cy * bg.drawH;
+    radiusX = analysis.rx * bg.drawW;
+    radiusY = analysis.ry * bg.drawH;
+
     ctx.save();
-    ctx.beginPath();
-    ctx.ellipse(centreX, centreY, radiusX * layer.grow, radiusY * layer.grow, 0, 0, Math.PI * 2);
-    ctx.clip();
-    ctx.globalAlpha = layer.alpha;
-    ctx.drawImage(image, subjectDx, subjectDy, subjectW, subjectH);
+    const feather = [
+      { grow: 1.26, alpha: 0.14 },
+      { grow: 1.13, alpha: 0.3 },
+      { grow: 1.0, alpha: 1 },
+    ];
+    for (const layer of feather) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(centreX, centreY, radiusX * layer.grow, radiusY * layer.grow, 0, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.globalAlpha = layer.alpha;
+      ctx.drawImage(image, subjectDx, subjectDy, subjectW, subjectH);
+      ctx.restore();
+    }
     ctx.restore();
   }
-  ctx.restore();
 
   // Light sweep, softened.
   ctx.save();
@@ -788,6 +953,8 @@ export async function renderProceduralVideo(
   const sceneImage = input.image ? await loadSceneBitmap(input.image) : null;
   const analysis = sceneImage ? analyzeScene(sceneImage) : null;
   const particles = sceneImage ? createParticles(seed, aspect) : [];
+  const layers =
+    sceneImage && analysis ? buildDepthLayers(sceneImage, width, height, analysis) : null;
 
   const drawFrame = (elapsed: number) => {
     if (sceneImage && analysis) {
@@ -801,6 +968,7 @@ export async function renderProceduralVideo(
         seed,
         analysis,
         particles,
+        layers,
       );
     } else {
       drawScene(ctx, width, height, elapsed, duration, seed);
