@@ -202,6 +202,78 @@
   .animate-fade-up {
     animation: fade-up 0.6s ease-out both;
   }
+  .reveal-armed {
+    opacity: 0;
+    transform: translateY(26px);
+    transition:
+      opacity 0.7s ease,
+      transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+    will-change: opacity, transform;
+  }
+  .reveal-armed.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .anime-breathe {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: anime-breathe 4.8s ease-in-out infinite;
+  }
+  .anime-hair-back {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: anime-hair-sway 7s ease-in-out infinite;
+  }
+  .anime-hair-front {
+    transform-box: fill-box;
+    transform-origin: center top;
+    animation: anime-hair-sway-2 5.6s ease-in-out infinite;
+  }
+  .anime-lock-left {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: anime-hair-sway 6.2s ease-in-out infinite;
+  }
+  .anime-lock-right {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: anime-hair-sway-2 6.8s ease-in-out infinite;
+  }
+  .anime-blink {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: anime-blink 5.4s ease-in-out infinite;
+  }
+  .anime-hand {
+    transform-box: view-box;
+    transform-origin: 242px 270px;
+    animation: anime-hand 4.6s ease-in-out infinite;
+  }
+  .anime-float {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: anime-float-y 6s ease-in-out infinite;
+  }
+  .anime-float-slow {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: anime-float-y 9s ease-in-out infinite;
+  }
+  .anime-particle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: anime-particle 6s linear infinite;
+  }
+  .anime-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: anime-spin 30s linear infinite;
+  }
+  .anime-pulse {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: anime-pulse 4s ease-in-out infinite;
+  }
 }
 
 @keyframes float {
@@ -222,6 +294,74 @@
 @keyframes fade-up {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes anime-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-3.5px) scale(1.008); }
+}
+
+@keyframes anime-hair-sway {
+  0%, 100% { transform: rotate(-1.1deg); }
+  50% { transform: rotate(1.3deg); }
+}
+
+@keyframes anime-hair-sway-2 {
+  0%, 100% { transform: rotate(1.4deg); }
+  50% { transform: rotate(-1.6deg); }
+}
+
+@keyframes anime-blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  93%, 95% { transform: scaleY(0.08); }
+  98% { transform: scaleY(1); }
+}
+
+@keyframes anime-hand {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes anime-float-y {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes anime-particle {
+  0% { transform: translateY(12px); opacity: 0; }
+  25% { opacity: 0.9; }
+  100% { transform: translateY(-72px); opacity: 0; }
+}
+
+@keyframes anime-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes anime-pulse {
+  0%, 100% { opacity: 0.35; transform: scale(1); }
+  50% { opacity: 0.85; transform: scale(1.08); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anime-breathe,
+  .anime-hair-back,
+  .anime-hair-front,
+  .anime-lock-left,
+  .anime-lock-right,
+  .anime-blink,
+  .anime-hand,
+  .anime-float,
+  .anime-float-slow,
+  .anime-particle,
+  .anime-spin,
+  .anime-pulse {
+    animation: none !important;
+  }
+  .reveal-armed {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 nextjs-portal {

@@ -19,8 +19,10 @@ import {
   Zap,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { AnimeHero } from "@/components/anime-hero";
 import { PromptStudio } from "@/components/prompt-studio";
 import { RecentShowcase } from "@/components/recent-showcase";
+import { ScrollReveal } from "@/components/scroll-reveal";
 import { VoiceSamples } from "@/components/voice-samples";
 import {
   Accordion,
@@ -159,10 +161,11 @@ const FAQS = [
 export default function HomePage() {
   return (
     <div className="relative overflow-hidden">
+      <ScrollReveal />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] grid-bg" />
 
-      <section className="relative mx-auto w-full max-w-7xl px-4 pb-8 pt-10 sm:px-6 sm:pt-16 lg:px-8">
-        <div className="grid items-start gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
+      <section className="relative mx-auto w-full max-w-7xl px-4 pb-6 pt-10 sm:px-6 sm:pt-16 lg:px-8">
+        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
           <div className="min-w-0 animate-fade-up">
             <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-3 py-1.5 text-[11px] font-medium text-violet-200 sm:text-xs">
               <span className="flex size-1.5 rounded-full bg-violet-300" />
@@ -170,11 +173,14 @@ export default function HomePage() {
               <ArrowRight className="size-3" />
             </div>
 
-            <h1 className="mt-5 text-[2.4rem] font-semibold leading-[1.05] tracking-tight text-white sm:text-6xl">
-              Create Amazing
-              <br />
-              <span className="text-gradient">Videos with AI.</span>
+            <h1 className="mt-5 text-[2.7rem] font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl">
+              Misty <span className="text-gradient">AI</span>
             </h1>
+
+            <p className="mt-3 text-[1.55rem] font-semibold leading-tight tracking-tight sm:text-3xl">
+              Create Amazing{" "}
+              <span className="text-gradient">Videos with AI</span>
+            </p>
 
             <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/60 sm:text-lg">
               Misty AI turns a sentence or a photo into a polished video — with
@@ -190,7 +196,7 @@ export default function HomePage() {
               >
                 <Link href="#studio">
                   <Sparkles className="size-5" />
-                  Start creating free
+                  Create Your Video
                 </Link>
               </Button>
               <Button
@@ -228,24 +234,32 @@ export default function HomePage() {
             </div>
           </div>
 
-          <div id="studio" className="min-w-0 animate-fade-up scroll-mt-24">
-            <PromptStudio compact />
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-white/40">
-              <span className="flex items-center gap-1">
-                <Check className="size-3 text-emerald-400" /> No card needed
-              </span>
-              <span className="flex items-center gap-1">
-                <Check className="size-3 text-emerald-400" /> Works on Android
-              </span>
-              <span className="flex items-center gap-1">
-                <Check className="size-3 text-emerald-400" /> Hindi + English
-              </span>
-            </div>
+          <div className="min-w-0 animate-fade-up">
+            <AnimeHero />
           </div>
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section
+        id="studio"
+        data-reveal
+        className="relative mx-auto w-full max-w-3xl scroll-mt-24 px-4 pb-10 pt-2 sm:px-6 lg:px-8"
+      >
+        <PromptStudio compact />
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-white/40">
+          <span className="flex items-center gap-1">
+            <Check className="size-3 text-emerald-400" /> No card needed
+          </span>
+          <span className="flex items-center gap-1">
+            <Check className="size-3 text-emerald-400" /> Works on Android
+          </span>
+          <span className="flex items-center gap-1">
+            <Check className="size-3 text-emerald-400" /> Hindi + English
+          </span>
+        </div>
+      </section>
+
+      <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-2xl border border-white/8 bg-white/[0.02] px-6 py-5 text-xs text-white/35">
           <span className="font-medium uppercase tracking-[0.18em] text-white/45">
             Built for
@@ -260,7 +274,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">
@@ -303,10 +317,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <RecentShowcase />
+      <div data-reveal>
+        <RecentShowcase />
+      </div>
 
       <section
         id="how-it-works"
+        data-reveal
         className="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8"
       >
         <div className="rounded-3xl border border-white/8 bg-white/[0.025] p-6 sm:p-10">
@@ -344,7 +361,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">
@@ -391,7 +408,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">
             Why Misty
@@ -423,7 +440,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+      <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-white/8 bg-gradient-to-br from-violet-600/15 via-transparent to-blue-600/15 p-6 sm:p-10">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -495,7 +512,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+      <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-4 md:grid-cols-3">
           {TESTIMONIALS.map((item) => (
             <figure
@@ -530,6 +547,7 @@ export default function HomePage() {
 
       <section
         id="faq"
+        data-reveal
         className="mx-auto w-full max-w-4xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8"
       >
         <div className="text-center">
@@ -562,7 +580,7 @@ export default function HomePage() {
         </Accordion>
       </section>
 
-      <section className="mx-auto w-full max-w-7xl px-4 pb-8 pt-6 sm:px-6 lg:px-8">
+      <section data-reveal className="mx-auto w-full max-w-7xl px-4 pb-8 pt-6 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl brand-gradient p-8 text-center sm:p-12">
           <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_20%_20%,#fff_0,transparent_40%),radial-gradient(circle_at_80%_60%,#fff_0,transparent_35%)]" />
           <h2 className="relative text-2xl font-semibold tracking-tight text-white sm:text-4xl">
