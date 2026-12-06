@@ -13,11 +13,12 @@ import {
   canRenderProcedurally,
   renderProceduralVideo,
 } from "@/lib/procedural-render";
+import { renderVectorIllustration } from "@/lib/vector-illustration";
 import { generateSceneImage, SceneImageError } from "@/lib/scene-image";
 import { proceduralResolutionLabel } from "@/lib/video-providers";
 
 export type GenerationStatus = "idle" | "working" | "done";
-export type GenerationProvider = "demo" | "procedural";
+export type GenerationProvider = "demo" | "procedural" | "illustration";
 
 const DEMO_STEPS = [
   "Reading your prompt",
@@ -31,6 +32,14 @@ const PROCEDURAL_STEPS = [
   "Reading your prompt",
   "Generating the scene image",
   "Animating frames",
+  "Encoding the video",
+  "Finishing touches",
+];
+
+const ILLUSTRATION_STEPS = [
+  "Reading your prompt",
+  "Building the character",
+  "Animating the walk cycle",
   "Encoding the video",
   "Finishing touches",
 ];
@@ -50,7 +59,12 @@ export function useDemoGeneration(provider: GenerationProvider = "demo") {
   const abortRef = useRef<AbortController | null>(null);
   const lastInput = useRef<StartInput | null>(null);
 
-  const steps = provider === "procedural" ? PROCEDURAL_STEPS : DEMO_STEPS;
+  const steps =
+    provider === "procedural"
+      ? PROCEDURAL_STEPS
+      : provider === "illustration"
+        ? ILLUSTRATION_STEPS
+        : DEMO_STEPS;
 
   const clear = useCallback(() => {
     if (timer.current) {
@@ -186,6 +200,74 @@ export function useDemoGeneration(provider: GenerationProvider = "demo") {
     [],
   );
 
+  const runIllustration = useCallback((input: StartInput) => {
+    if (!canRenderProcedurally()) {
+      setStatus("idle");
+      setProgress(0);
+      setError(
+        "This browser cannot record video locally. Switch to demo mode.",
+      );
+      return;
+    }
+
+    const controller = new AbortController();
+    abortRef.current = controller;
+    const labelCount = ILLUSTRATION_STEPS.length;
+    const setStage = (value: number) => {
+      setProgress(value);
+      setStep(Math.min(labelCount - 1, Math.floor((value / 100) * labelCount)));
+    };
+
+    setStatus("working");
+    setProgress(3);
+    setStep(0);
+    setError(null);
+    setRetryAfter(0);
+    setCanFallback(false);
+    setUsedSceneImage(false);
+
+    (async () => {
+      const aspect = input.aspect === "9:16" ? "9:16" : "16:9";
+      const blob = await renderVectorIllustration({
+        aspect,
+        duration: input.duration,
+        signal: controller.signal,
+        onProgress: (value) => setStage(12 + value * 0.85),
+      });
+
+      if (!blob || controller.signal.aborted) return;
+
+      const video = createDemoVideo({
+        ...input,
+        gradient: pickGradient(
+          input.prompt + input.mode + Date.now().toString(),
+        ),
+        source: "illustration",
+        motion: "animated",
+        provider: "illustration",
+        resolution: proceduralResolutionLabel(aspect),
+        sizeLabel: formatBytes(blob.size),
+      });
+      registerVideoBlob(video.id, blob);
+      abortRef.current = null;
+      setResult(video);
+      setProgress(100);
+      setStep(labelCount - 1);
+      setStatus("done");
+    })().catch((reason: unknown) => {
+      if (controller.signal.aborted) return;
+      abortRef.current = null;
+      setStatus("idle");
+      setProgress(0);
+      setStep(0);
+      setError(
+        reason instanceof Error
+          ? reason.message
+          : "The illustration render failed. Try demo mode.",
+      );
+    });
+  }, []);
+
   const start = useCallback(
     (input: StartInput) => {
       clear();
@@ -194,6 +276,11 @@ export function useDemoGeneration(provider: GenerationProvider = "demo") {
 
       if (provider === "procedural") {
         runProcedural(input, false);
+        return;
+      }
+
+      if (provider === "illustration") {
+        runIllustration(input);
         return;
       }
 
@@ -225,7 +312,7 @@ export function useDemoGeneration(provider: GenerationProvider = "demo") {
         setStep(Math.min(DEMO_STEPS.length - 1, Math.floor((value / 100) * DEMO_STEPS.length)));
       }, 520);
     },
-    [clear, provider, runProcedural],
+    [clear, provider, runIllustration, runProcedural],
   );
 
   const renderFallback = useCallback(() => {

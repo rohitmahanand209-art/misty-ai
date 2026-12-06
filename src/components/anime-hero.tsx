@@ -11,22 +11,22 @@ export function AnimeHero() {
   return (
     <section className="relative flex min-h-[100svh] w-full flex-col overflow-hidden">
       {/* Studio background */}
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_50%_-10%,#3b1d78_0%,#1c1440_38%,#0a0818_72%,#070510_100%)]" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_50%_-10%,#fff3bf_0%,#ffedb0_38%,#fff8e6_72%,#fff8e6_100%)]" />
       <div className="pointer-events-none absolute inset-0 -z-10 opacity-40 grid-bg" />
-      <div className="pointer-events-none absolute -left-24 top-10 size-[26rem] rounded-full bg-violet-600/30 blur-[110px] anime-pulse" />
-      <div className="pointer-events-none absolute -right-24 top-32 size-[26rem] rounded-full bg-blue-500/25 blur-[120px] anime-float-slow" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#070510] via-[#070510]/70 to-transparent" />
+      <div className="pointer-events-none absolute -left-24 top-10 size-[26rem] rounded-full bg-amber-300/30 blur-[110px] anime-pulse" />
+      <div className="pointer-events-none absolute -right-24 top-32 size-[26rem] rounded-full bg-amber-300/25 blur-[120px] anime-float-slow" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-[#fff8e6] via-[#fff8e6]/70 to-transparent" />
       <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[70svh] w-[70vmax] -translate-x-1/2 rotate-12 bg-[linear-gradient(180deg,rgba(167,139,250,0.18),transparent_70%)] blur-2xl" />
 
       {/* Floating studio panels */}
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="anime-float absolute left-[6%] top-[34%] h-16 w-12 rounded-lg border border-cyan-300/25 bg-cyan-400/5 backdrop-blur-sm">
-          <span className="absolute left-2 top-3 h-[2px] w-6 rounded bg-cyan-300/40" />
-          <span className="absolute left-2 top-5 h-[2px] w-4 rounded bg-violet-300/30" />
+        <div className="anime-float absolute left-[6%] top-[34%] h-16 w-12 rounded-lg border border-amber-500/50 bg-amber-300/5 backdrop-blur-sm">
+          <span className="absolute left-2 top-3 h-[2px] w-6 rounded bg-amber-300/40" />
+          <span className="absolute left-2 top-5 h-[2px] w-4 rounded bg-amber-300/30" />
         </div>
-        <div className="anime-float-slow absolute right-[7%] top-[26%] h-14 w-11 rounded-lg border border-violet-300/25 bg-indigo-500/10 backdrop-blur-sm">
-          <span className="absolute left-1/2 top-3 size-2.5 -translate-x-1/2 rounded-full bg-gradient-to-br from-cyan-200 to-indigo-500" />
-          <span className="absolute left-2 top-7 h-[2px] w-5 rounded bg-violet-300/35" />
+        <div className="anime-float-slow absolute right-[7%] top-[26%] h-14 w-11 rounded-lg border border-amber-500/60 bg-amber-300/10 backdrop-blur-sm">
+          <span className="absolute left-1/2 top-3 size-2.5 -translate-x-1/2 rounded-full bg-gradient-to-br from-amber-300 to-amber-400" />
+          <span className="absolute left-2 top-7 h-[2px] w-5 rounded bg-amber-300/35" />
         </div>
       </div>
 
@@ -45,7 +45,7 @@ export function AnimeHero() {
         ].map(([left, top, size, delay, dur], i) => (
           <span
             key={i}
-            className="anime-particle absolute rounded-full bg-cyan-200/80 shadow-[0_0_10px_2px_rgba(103,232,249,0.5)]"
+            className="anime-particle absolute rounded-full bg-amber-300/80 shadow-[0_0_10px_2px_rgba(103,232,249,0.5)]"
             style={{
               left,
               top,
@@ -61,15 +61,15 @@ export function AnimeHero() {
       {/* Overlay copy — above her hair, never over the face */}
       <div className="relative z-20 mx-auto w-full max-w-7xl px-4 pt-7 sm:px-6 sm:pt-10 lg:px-8">
         <div className="max-w-md animate-fade-up lg:mt-[6svh] lg:max-w-lg">
-          <div className="inline-flex items-center gap-2 rounded-full border border-violet-300/30 bg-white/8 px-3 py-1.5 text-[11px] font-medium text-violet-100 backdrop-blur-md">
-            <span className="size-1.5 rounded-full bg-violet-300" />
+          <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/60 bg-[#f3d98b]/8 px-3 py-1.5 text-[11px] font-medium text-amber-700 backdrop-blur-md">
+            <span className="size-1.5 rounded-full bg-amber-300" />
             New · Hindi + English AI voice over
           </div>
 
-          <h1 className="mt-3 text-[2.4rem] font-semibold leading-none tracking-tight text-white drop-shadow-[0_2px_16px_rgba(10,8,24,0.8)] sm:text-5xl">
+          <h1 className="mt-3 text-[2.4rem] font-semibold leading-none tracking-tight text-[#3f3000] drop-shadow-[0_2px_16px_rgba(10,8,24,0.8)] sm:text-5xl">
             Misty <span className="text-gradient">AI</span>
           </h1>
-          <p className="mt-2 text-[1.15rem] font-semibold leading-snug tracking-tight text-white/95 drop-shadow-[0_2px_12px_rgba(10,8,24,0.9)] sm:text-2xl">
+          <p className="mt-2 text-[1.15rem] font-semibold leading-snug tracking-tight text-[#4a3800]/95 drop-shadow-[0_2px_12px_rgba(10,8,24,0.9)] sm:text-2xl">
             Create Amazing{" "}
             <span className="text-gradient">Videos with AI</span>
           </p>
@@ -78,7 +78,7 @@ export function AnimeHero() {
             <Button
               asChild
               size="lg"
-              className="h-12 rounded-xl brand-gradient px-6 text-[15px] font-semibold text-white shadow-xl shadow-violet-900/50"
+              className="h-12 rounded-xl brand-gradient px-6 text-[15px] font-semibold text-[#3f3000] shadow-xl shadow-amber-900/25"
             >
               <Link href="#studio">
                 <Sparkles className="size-5" />
@@ -89,7 +89,7 @@ export function AnimeHero() {
               asChild
               size="lg"
               variant="ghost"
-              className="h-12 rounded-xl border border-white/15 bg-white/8 px-5 text-[14px] text-white backdrop-blur-md hover:bg-white/15"
+              className="h-12 rounded-xl border border-[#c9a13a]/60 bg-[#f3d98b]/8 px-5 text-[14px] text-[#3f3000] backdrop-blur-md hover:bg-[#f3d98b]/15"
             >
               <Link href="/my-videos">
                 <Play className="size-4" />
@@ -284,7 +284,7 @@ export function AnimeHero() {
 
       {/* scroll hint */}
       <div className="pointer-events-none absolute inset-x-0 bottom-3 z-20 flex justify-center">
-        <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[10px] font-medium tracking-wide text-white/50 backdrop-blur">
+        <span className="rounded-full border border-[#d9b45a]/50 bg-[#f3d98b]/5 px-3 py-1 text-[10px] font-medium tracking-wide text-[#4a3800]/50 backdrop-blur">
           Scroll to explore ↓
         </span>
       </div>

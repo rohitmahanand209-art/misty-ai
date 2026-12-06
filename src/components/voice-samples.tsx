@@ -65,7 +65,7 @@ export function VoiceSamples({ className }: { className?: string }) {
       {SAMPLES.map((sample) => (
         <div
           key={sample.id}
-          className="flex items-center gap-3 rounded-2xl border border-white/10 bg-white/[0.03] p-3"
+          className="flex items-center gap-3 rounded-2xl border border-[#d9b45a]/50 bg-[#fffdf5] p-3"
         >
           <button
             type="button"
@@ -73,8 +73,8 @@ export function VoiceSamples({ className }: { className?: string }) {
             className={cn(
               "grid size-11 shrink-0 place-items-center rounded-full border transition",
               active === sample.id
-                ? "border-violet-300/60 bg-violet-500/30 text-white"
-                : "border-white/15 bg-white/5 text-violet-200 hover:bg-white/10",
+                ? "border-amber-500/60 bg-amber-300/30 text-[#3f3000]"
+                : "border-[#c9a13a]/60 bg-[#f3d98b]/5 text-amber-700 hover:bg-[#f3d98b]/10",
             )}
             aria-label={`Play ${sample.label} voice sample`}
           >
@@ -85,15 +85,15 @@ export function VoiceSamples({ className }: { className?: string }) {
             )}
           </button>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-1.5 text-xs font-medium text-white">
+            <div className="flex items-center gap-1.5 text-xs font-medium text-[#3f3000]">
               <span aria-hidden>{sample.flag}</span>
               {sample.label}
-              <span className="ml-auto flex items-center gap-1 text-[10px] font-normal text-white/35">
+              <span className="ml-auto flex items-center gap-1 text-[10px] font-normal text-[#4a3800]/35">
                 <Volume2 className="size-3" />
                 {supported ? "Sample voice" : "Preview unavailable"}
               </span>
             </div>
-            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-white/50">
+            <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[#4a3800]/50">
               {sample.text}
             </p>
             {active === sample.id && (
@@ -101,7 +101,7 @@ export function VoiceSamples({ className }: { className?: string }) {
                 {[6, 12, 8, 16, 10, 14, 7, 11, 5, 9].map((height, index) => (
                   <span
                     key={index}
-                    className="w-1 animate-pulse rounded-full bg-violet-400/70"
+                    className="w-1 animate-pulse rounded-full bg-amber-300/70"
                     style={{ height, animationDelay: `${index * 90}ms` }}
                   />
                 ))}
@@ -110,7 +110,7 @@ export function VoiceSamples({ className }: { className?: string }) {
           </div>
         </div>
       ))}
-      <p className="text-[11px] text-white/35">
+      <p className="text-[11px] text-[#4a3800]/35">
         Voice samples play using your device&apos;s built-in speech engine.
         Studio voice models arrive with the full launch.
       </p>

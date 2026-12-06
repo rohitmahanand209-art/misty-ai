@@ -147,15 +147,15 @@ export function ImageStudio() {
   }
 
   return (
-    <div className="ring-gradient relative overflow-hidden rounded-3xl bg-white/[0.04] p-4 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6">
-      <div className="pointer-events-none absolute -right-20 -top-20 size-52 rounded-full bg-blue-600/25 blur-3xl" />
+    <div className="ring-gradient relative overflow-hidden rounded-3xl bg-[#fffdf5] p-4 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6">
+      <div className="pointer-events-none absolute -right-20 -top-20 size-52 rounded-full bg-amber-300/25 blur-3xl" />
 
       <div className="relative flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold text-white">
+        <h2 className="text-lg font-semibold text-[#3f3000]">
           Bring a still photo to life
         </h2>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 text-[11px] font-medium text-amber-200/90">
-          <span className="size-1.5 rounded-full bg-amber-300" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-800/90">
+          <span className="size-1.5 rounded-full bg-amber-500" />
           Demo mode
         </span>
       </div>
@@ -176,8 +176,8 @@ export function ImageStudio() {
             className={cn(
               "relative flex min-h-52 flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed p-4 text-center transition",
               dragging
-                ? "border-violet-400 bg-violet-500/10"
-                : "border-white/15 bg-[#0d0a1d]/60",
+                ? "border-amber-500/40 bg-amber-300/10"
+                : "border-[#c9a13a]/60 bg-[#fdf6df]",
             )}
           >
             {image ? (
@@ -202,20 +202,20 @@ export function ImageStudio() {
               </>
             ) : (
               <>
-                <span className="grid size-12 place-items-center rounded-2xl border border-white/15 bg-white/5 text-violet-200">
+                <span className="grid size-12 place-items-center rounded-2xl border border-[#c9a13a]/60 bg-[#f3d98b]/5 text-amber-700">
                   <ImagePlus className="size-6" />
                 </span>
-                <p className="mt-3 text-sm font-medium text-white">
+                <p className="mt-3 text-sm font-medium text-[#3f3000]">
                   Drop an image here
                 </p>
-                <p className="mt-1 text-xs text-white/45">
+                <p className="mt-1 text-xs text-[#4a3800]/45">
                   JPG, PNG or WebP · up to 8 MB
                 </p>
                 <Button
                   type="button"
                   size="sm"
                   onClick={() => inputRef.current?.click()}
-                  className="mt-3 rounded-lg brand-gradient text-white"
+                  className="mt-3 rounded-lg brand-gradient text-[#3f3000]"
                 >
                   <Upload className="size-3.5" />
                   Choose image
@@ -232,11 +232,11 @@ export function ImageStudio() {
           </div>
 
           {fileName && (
-            <p className="mt-2 truncate text-[11px] text-white/40">{fileName}</p>
+            <p className="mt-2 truncate text-[11px] text-[#4a3800]/40">{fileName}</p>
           )}
 
           <div className="mt-3">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
               Or try a demo image
             </p>
             <div className="mt-1.5 grid grid-cols-3 gap-2">
@@ -251,8 +251,8 @@ export function ImageStudio() {
                   className={cn(
                     "overflow-hidden rounded-lg border transition",
                     image === toDataUrl(demo.svg)
-                      ? "border-violet-400"
-                      : "border-white/10 hover:border-white/25",
+                      ? "border-amber-500/40"
+                      : "border-[#d9b45a]/50 hover:border-[#c9a13a]/70",
                   )}
                 >
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -261,7 +261,7 @@ export function ImageStudio() {
                     alt={demo.label}
                     className="h-14 w-full object-cover"
                   />
-                  <span className="block bg-black/40 py-1 text-[10px] text-white/70">
+                  <span className="block bg-black/40 py-1 text-[10px] text-white/80">
                     {demo.label}
                   </span>
                 </button>
@@ -277,17 +277,17 @@ export function ImageStudio() {
             disabled={working}
             rows={3}
             placeholder="Add gentle camera motion: the clouds drift slowly and warm sunlight sweeps across the valley…"
-            className="min-h-24 resize-none rounded-2xl border-white/10 bg-[#0d0a1d]/70 p-4 text-[15px] leading-relaxed text-white placeholder:text-white/30 focus-visible:border-violet-400/60 focus-visible:ring-violet-500/25"
+            className="min-h-24 resize-none rounded-2xl border-[#d9b45a]/50 bg-[#fffdf5] p-4 text-[15px] leading-relaxed text-[#3f3000] placeholder:text-[#8a742f]/70 focus-visible:border-amber-500/60 focus-visible:ring-amber-500/25"
             aria-label="Motion prompt"
           />
 
           <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <label className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+              <label className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
                 Motion
               </label>
               <Select value={motion} onValueChange={setMotion} disabled={working}>
-                <SelectTrigger className="h-10 w-full rounded-xl border-white/10 bg-white/[0.04] text-sm text-white">
+                <SelectTrigger className="h-10 w-full rounded-xl border-[#d9b45a]/50 bg-[#fffdf5] text-sm text-[#3f3000]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -300,11 +300,11 @@ export function ImageStudio() {
               </Select>
             </div>
             <div className="space-y-1.5">
-              <label className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+              <label className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
                 Look
               </label>
               <Select value={style} onValueChange={setStyle} disabled={working}>
-                <SelectTrigger className="h-10 w-full rounded-xl border-white/10 bg-white/[0.04] text-sm text-white">
+                <SelectTrigger className="h-10 w-full rounded-xl border-[#d9b45a]/50 bg-[#fffdf5] text-sm text-[#3f3000]">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -317,7 +317,7 @@ export function ImageStudio() {
               </Select>
             </div>
             <div className="space-y-1.5">
-              <label className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+              <label className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
                 Aspect
               </label>
               <div className="flex gap-1.5">
@@ -330,8 +330,8 @@ export function ImageStudio() {
                     className={cn(
                       "flex-1 rounded-xl border py-2.5 text-xs font-medium transition",
                       aspect === item
-                        ? "border-violet-400/60 bg-violet-500/15 text-white"
-                        : "border-white/10 bg-white/[0.03] text-white/55 hover:border-white/20",
+                        ? "border-amber-500/60 bg-amber-300/15 text-[#3f3000]"
+                        : "border-[#d9b45a]/50 bg-[#fffdf5] text-[#4a3800]/55 hover:border-[#c9a13a]/60",
                     )}
                   >
                     {item}
@@ -340,14 +340,14 @@ export function ImageStudio() {
               </div>
             </div>
             <div className="space-y-1.5">
-              <label className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+              <label className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
                 Duration
               </label>
-              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
-                <span className="text-xs font-medium text-white">
+              <div className="flex items-center justify-between rounded-xl border border-[#d9b45a]/50 bg-[#fffdf5] px-3 py-2.5">
+                <span className="text-xs font-medium text-[#3f3000]">
                   {VIDEO_SECONDS} seconds
                 </span>
-                <span className="text-[10px] text-white/40">
+                <span className="text-[10px] text-[#4a3800]/40">
                   Fixed on every plan
                 </span>
               </div>
@@ -355,11 +355,11 @@ export function ImageStudio() {
           </div>
 
           <div className="mt-2.5 space-y-1.5">
-            <label className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+            <label className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
               Voice over
             </label>
             <Select value={voice} onValueChange={setVoice} disabled={working}>
-              <SelectTrigger className="h-10 w-full rounded-xl border-white/10 bg-white/[0.04] text-sm text-white">
+              <SelectTrigger className="h-10 w-full rounded-xl border-[#d9b45a]/50 bg-[#fffdf5] text-sm text-[#3f3000]">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -376,7 +376,7 @@ export function ImageStudio() {
             onClick={handleGenerate}
             disabled={working}
             size="lg"
-            className="mt-4 h-12 w-full rounded-xl brand-gradient text-[15px] font-semibold text-white shadow-xl shadow-blue-900/40 disabled:opacity-70"
+            className="mt-4 h-12 w-full rounded-xl brand-gradient text-[15px] font-semibold text-[#3f3000] shadow-xl shadow-amber-900/25 disabled:opacity-70"
           >
             {working ? (
               <>
@@ -391,13 +391,13 @@ export function ImageStudio() {
               </>
             )}
           </Button>
-          <p className="mt-2 text-center text-[11px] text-white/35">
+          <p className="mt-2 text-center text-[11px] text-[#4a3800]/35">
             Demo only. Your image never leaves this browser.
           </p>
           <p
             className={cn(
               "mt-1 text-center text-[11px]",
-              limitReached ? "text-amber-200/80" : "text-white/35",
+              limitReached ? "text-amber-800/80" : "text-[#4a3800]/35",
             )}
           >
             {plan} plan · {videosUsed} of {planLimit.videos} videos used this{" "}
@@ -408,20 +408,20 @@ export function ImageStudio() {
       </div>
 
       {working && (
-        <div className="mt-4 rounded-2xl border border-white/10 bg-[#0d0a1d]/60 p-4">
+        <div className="mt-4 rounded-2xl border border-[#d9b45a]/50 bg-[#fdf6df] p-4">
           <div className="flex items-center justify-between text-xs">
-            <span className="flex items-center gap-2 text-white/75">
-              <Loader2 className="size-3.5 animate-spin text-violet-300" />
+            <span className="flex items-center gap-2 text-[#4a3800]/75">
+              <Loader2 className="size-3.5 animate-spin text-amber-700" />
               {stepLabel}
             </span>
-            <span className="text-white/40">{Math.round(progress)}%</span>
+            <span className="text-[#4a3800]/40">{Math.round(progress)}%</span>
           </div>
-          <Progress value={progress} className="mt-2 h-1.5 bg-white/10" />
+          <Progress value={progress} className="mt-2 h-1.5 bg-[#f3d98b]/10" />
         </div>
       )}
 
       {done && (
-        <div className="mt-4 animate-fade-up rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.06] p-3 sm:p-4">
+        <div className="mt-4 animate-fade-up rounded-2xl border border-emerald-600/25 bg-emerald-500/[0.06] p-3 sm:p-4">
           <div className="flex flex-col gap-4 sm:flex-row">
             <div className="w-full sm:w-48 sm:shrink-0">
               {image ? (
@@ -442,20 +442,20 @@ export function ImageStudio() {
               )}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-emerald-300">
+              <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-emerald-700">
                 <Check className="size-3.5" /> Demo clip ready
               </p>
-              <h3 className="mt-1 truncate text-sm font-semibold text-white">
+              <h3 className="mt-1 truncate text-sm font-semibold text-[#3f3000]">
                 {result.title}
               </h3>
-              <p className="mt-1 line-clamp-2 text-xs text-white/50">
+              <p className="mt-1 line-clamp-2 text-xs text-[#4a3800]/50">
                 {result.prompt}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button
                   asChild
                   size="sm"
-                  className="rounded-lg brand-gradient text-white"
+                  className="rounded-lg brand-gradient text-[#3f3000]"
                 >
                   <Link href={`/videos/${result.id}`}>Open preview</Link>
                 </Button>
@@ -463,7 +463,7 @@ export function ImageStudio() {
                   asChild
                   size="sm"
                   variant="outline"
-                  className="rounded-lg border-white/15 bg-white/5 text-white"
+                  className="rounded-lg border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#3f3000]"
                 >
                   <Link href={`/videos/${result.id}/download`}>
                     <Download className="size-3.5" />
@@ -474,7 +474,7 @@ export function ImageStudio() {
                   size="sm"
                   variant="ghost"
                   onClick={reset}
-                  className="rounded-lg text-white/60 hover:bg-white/10 hover:text-white"
+                  className="rounded-lg text-[#4a3800]/60 hover:bg-[#f3d98b]/10 hover:text-[#3f3000]"
                 >
                   <RotateCcw className="size-3.5" />
                   New

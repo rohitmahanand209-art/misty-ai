@@ -35,7 +35,7 @@ export function VideoThumb({
   const background =
     gradient ??
     video?.gradient ??
-    "linear-gradient(135deg,#7c3aed 0%,#4f46e5 50%,#0ea5e9 100%)";
+    "linear-gradient(135deg,#fbbf24 0%,#f59e0b 50%,#d97706 100%)";
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const [posterUrl, setPosterUrl] = useState<string | null>(null);
   const [failed, setFailed] = useState(false);
@@ -190,15 +190,15 @@ export function VideoCard({ video }: { video: DemoVideo }) {
   return (
     <Link
       href={`/videos/${video.id}`}
-      className="group flex flex-col gap-3 rounded-2xl border border-white/8 bg-white/[0.03] p-3 transition hover:-translate-y-0.5 hover:border-violet-400/30 hover:bg-white/[0.05]"
+      className="group flex flex-col gap-3 rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-3 transition hover:-translate-y-0.5 hover:border-amber-500/60 hover:bg-[#fff2c4]"
     >
       <VideoThumb video={video} />
       <div className="min-w-0">
-        <p className="truncate text-sm font-medium text-white">{video.title}</p>
-        <p className="mt-1 line-clamp-1 text-xs text-white/45">{video.prompt}</p>
+        <p className="truncate text-sm font-medium text-[#3f3000]">{video.title}</p>
+        <p className="mt-1 line-clamp-1 text-xs text-[#4a3800]/45">{video.prompt}</p>
       </div>
-      <div className="flex items-center justify-between text-[11px] text-white/45">
-        <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5">
+      <div className="flex items-center justify-between text-[11px] text-[#4a3800]/45">
+        <span className="rounded-full border border-[#d9b45a]/50 bg-[#f3d98b]/5 px-2 py-0.5">
           {video.style}
         </span>
         <span>

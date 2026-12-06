@@ -40,15 +40,15 @@ export default function CartoonVideoPage() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-6 pt-8 sm:px-6 sm:pt-12 lg:px-8">
       <div className="max-w-3xl">
-        <div className="inline-flex items-center gap-2 rounded-full border border-fuchsia-400/25 bg-fuchsia-500/10 px-3 py-1.5 text-[11px] font-medium text-fuchsia-200">
+        <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/50 bg-amber-300/10 px-3 py-1.5 text-[11px] font-medium text-amber-700">
           <Palette className="size-3.5" />
           AI Cartoon Video Maker
         </div>
-        <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+        <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-[#3f3000] sm:text-5xl">
           Turn stories into{" "}
           <span className="text-gradient">cartoon videos.</span>
         </h1>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/55 sm:text-base">
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4a3800]/55 sm:text-base">
           Pick a cartoon look, describe your characters and scene, then preview
           the demo. Perfect for kids content, explainers and playful brand
           clips.
@@ -68,29 +68,29 @@ export default function CartoonVideoPage() {
         />
 
         <aside className="space-y-4">
-          <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-            <h2 className="text-sm font-semibold text-white">Cartoon looks</h2>
+          <div className="rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4">
+            <h2 className="text-sm font-semibold text-[#3f3000]">Cartoon looks</h2>
             <div className="mt-3 grid gap-2">
               {CARTOON_STYLES.map((style) => (
                 <div
                   key={style.id}
-                  className="flex items-center gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-2.5"
+                  className="flex items-center gap-3 rounded-xl border border-[#d9b45a]/40 bg-[#fffdf5] p-2.5"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-white/5 text-base">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#f3d98b]/5 text-base">
                     <span aria-hidden>{style.emoji}</span>
                   </span>
                   <div className="min-w-0">
-                    <p className="text-xs font-medium text-white">
+                    <p className="text-xs font-medium text-[#3f3000]">
                       {style.name}
                     </p>
-                    <p className="truncate text-[11px] text-white/45">
+                    <p className="truncate text-[11px] text-[#4a3800]/45">
                       {style.desc}
                     </p>
                   </div>
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-[11px] leading-relaxed text-white/35">
+            <p className="mt-3 text-[11px] leading-relaxed text-[#4a3800]/35">
               Choose the matching style in the dropdown before generating.
             </p>
           </div>
@@ -103,15 +103,15 @@ export default function CartoonVideoPage() {
           return (
             <div
               key={item.title}
-              className="rounded-2xl border border-white/8 bg-gradient-to-br from-fuchsia-600/10 to-purple-600/5 p-4"
+              className="rounded-2xl border border-[#d9b45a]/40 bg-gradient-to-br from-amber-300/10 to-amber-400/5 p-4"
             >
-              <span className="grid size-9 place-items-center rounded-xl border border-fuchsia-400/25 bg-fuchsia-500/10 text-fuchsia-200">
+              <span className="grid size-9 place-items-center rounded-xl border border-amber-500/50 bg-amber-300/10 text-amber-700">
                 <Icon className="size-4" />
               </span>
-              <p className="mt-3 text-sm font-semibold text-white">
+              <p className="mt-3 text-sm font-semibold text-[#3f3000]">
                 {item.title}
               </p>
-              <p className="mt-1 text-[12px] leading-relaxed text-white/50">
+              <p className="mt-1 text-[12px] leading-relaxed text-[#4a3800]/50">
                 {item.desc}
               </p>
             </div>
@@ -119,16 +119,16 @@ export default function CartoonVideoPage() {
         })}
       </section>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/8 bg-gradient-to-r from-fuchsia-600/15 to-violet-600/10 p-5">
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#d9b45a]/40 bg-gradient-to-r from-amber-300/15 to-amber-400/10 p-5">
         <div>
-          <p className="text-sm font-semibold text-white">
+          <p className="text-sm font-semibold text-[#3f3000]">
             Add a Hindi or English narrator
           </p>
-          <p className="mt-1 text-xs text-white/50">
+          <p className="mt-1 text-xs text-[#4a3800]/50">
             Give your cartoon a friendly voice in the voice studio.
           </p>
         </div>
-        <Button asChild className="rounded-xl brand-gradient text-white">
+        <Button asChild className="rounded-xl brand-gradient text-[#3f3000]">
           <Link href="/voice">
             Open voice studio
             <ArrowRight className="size-4" />

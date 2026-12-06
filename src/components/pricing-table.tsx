@@ -25,13 +25,13 @@ export function PricingTable() {
   return (
     <>
       <div className="mt-8 flex flex-col items-center">
-        <div className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/[0.04] p-1">
+        <div className="inline-flex items-center gap-1 rounded-full border border-[#d9b45a]/50 bg-[#fffdf5] p-1">
           <button
             type="button"
             onClick={() => setYearly(false)}
             className={cn(
               "rounded-full px-4 py-1.5 text-xs font-medium transition",
-              !yearly ? "bg-white/12 text-white" : "text-white/50 hover:text-white",
+              !yearly ? "bg-[#f3d98b]/12 text-[#3f3000]" : "text-[#4a3800]/50 hover:text-[#3f3000]",
             )}
           >
             Monthly
@@ -41,11 +41,11 @@ export function PricingTable() {
             onClick={() => setYearly(true)}
             className={cn(
               "flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-medium transition",
-              yearly ? "bg-white/12 text-white" : "text-white/50 hover:text-white",
+              yearly ? "bg-[#f3d98b]/12 text-[#3f3000]" : "text-[#4a3800]/50 hover:text-[#3f3000]",
             )}
           >
             Yearly
-            <span className="rounded-full bg-emerald-400/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-300">
+            <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700">
               2 months free
             </span>
           </button>
@@ -61,28 +61,28 @@ export function PricingTable() {
               className={cn(
                 "relative flex flex-col rounded-3xl border p-6",
                 plan.highlight
-                  ? "border-violet-400/40 bg-gradient-to-b from-violet-600/20 to-transparent shadow-2xl shadow-violet-950/40"
-                  : "border-white/8 bg-white/[0.03]",
+                  ? "border-amber-500/60 bg-gradient-to-b from-amber-300/20 to-transparent shadow-2xl shadow-amber-900/25"
+                  : "border-[#d9b45a]/40 bg-[#fffdf5]",
               )}
             >
               {plan.highlight && (
-                <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full brand-gradient px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-white">
+                <span className="absolute -top-3 left-6 inline-flex items-center gap-1 rounded-full brand-gradient px-3 py-1 text-[10px] font-semibold uppercase tracking-wide text-[#3f3000]">
                   <Sparkles className="size-3" />
                   Most popular
                 </span>
               )}
-              <h2 className="text-lg font-semibold text-white">{plan.name}</h2>
-              <p className="mt-1 text-xs text-white/45">{plan.tagline}</p>
+              <h2 className="text-lg font-semibold text-[#3f3000]">{plan.name}</h2>
+              <p className="mt-1 text-xs text-[#4a3800]/45">{plan.tagline}</p>
 
               <div className="mt-5 flex items-end gap-1">
-                <span className="text-4xl font-semibold tracking-tight text-white">
+                <span className="text-4xl font-semibold tracking-tight text-[#3f3000]">
                   ₹{price.toLocaleString("en-IN")}
                 </span>
-                <span className="pb-1 text-xs text-white/40">
+                <span className="pb-1 text-xs text-[#4a3800]/40">
                   /{yearly ? "year" : "month"}
                 </span>
               </div>
-              <p className="mt-1 text-[11px] font-medium text-violet-200/80">
+              <p className="mt-1 text-[11px] font-medium text-amber-700">
                 {plan.quota}
               </p>
 
@@ -90,9 +90,9 @@ export function PricingTable() {
                 {plan.features.map((feature) => (
                   <li
                     key={feature}
-                    className="flex items-start gap-2 text-[13px] text-white/65"
+                    className="flex items-start gap-2 text-[13px] text-[#4a3800]/65"
                   >
-                    <Check className="mt-0.5 size-4 shrink-0 text-emerald-400" />
+                    <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" />
                     {feature}
                   </li>
                 ))}
@@ -103,14 +103,14 @@ export function PricingTable() {
                 className={cn(
                   "mt-6 h-11 w-full rounded-xl",
                   plan.highlight
-                    ? "brand-gradient text-white"
-                    : "border border-white/15 bg-white/5 text-white hover:bg-white/10",
+                    ? "brand-gradient text-[#3f3000]"
+                    : "border border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#3f3000] hover:bg-[#f3d98b]/10",
                 )}
                 variant={plan.highlight ? "default" : "outline"}
               >
                 <Link href="/signup">{plan.cta}</Link>
               </Button>
-              <p className="mt-2 text-center text-[10px] text-white/30">
+              <p className="mt-2 text-center text-[10px] text-[#4a3800]/30">
                 Preview only · no payment collected
               </p>
             </div>
@@ -118,12 +118,12 @@ export function PricingTable() {
         })}
       </div>
 
-      <div className="mt-10 overflow-hidden rounded-2xl border border-white/8 bg-white/[0.02]">
+      <div className="mt-10 overflow-hidden rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5]">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[560px] text-sm">
             <thead>
-              <tr className="border-b border-white/8 text-left">
-                <th className="px-4 py-3 text-xs font-medium uppercase tracking-wider text-white/40">
+              <tr className="border-b border-[#d9b45a]/40 text-left">
+                <th className="px-4 py-3 text-xs font-medium uppercase tracking-wider text-[#4a3800]/40">
                   Feature
                 </th>
                 {PLANS.map((plan) => (
@@ -131,7 +131,7 @@ export function PricingTable() {
                     key={plan.name}
                     className={cn(
                       "px-4 py-3 text-center text-xs font-medium uppercase tracking-wider",
-                      plan.highlight ? "text-violet-300" : "text-white/40",
+                      plan.highlight ? "text-amber-700" : "text-[#4a3800]/40",
                     )}
                   >
                     {plan.name}
@@ -143,9 +143,9 @@ export function PricingTable() {
               {COMPARISON.map((row) => (
                 <tr
                   key={row.feature}
-                  className="border-b border-white/5 last:border-0"
+                  className="border-b border-[#d9b45a]/40 last:border-0"
                 >
-                  <td className="px-4 py-3 text-[13px] text-white/65">
+                  <td className="px-4 py-3 text-[13px] text-[#4a3800]/65">
                     {row.feature}
                   </td>
                   {row.values.map((value, index) => {
@@ -156,8 +156,8 @@ export function PricingTable() {
                         className={cn(
                           "px-4 py-3 text-center text-[13px]",
                           highlighted
-                            ? "bg-violet-500/[0.06] font-medium text-white"
-                            : "text-white/50",
+                            ? "bg-amber-300/[0.06] font-medium text-[#3f3000]"
+                            : "text-[#4a3800]/50",
                         )}
                       >
                         {value}

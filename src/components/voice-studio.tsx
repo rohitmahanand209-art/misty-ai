@@ -129,15 +129,15 @@ export function VoiceStudio() {
   }
 
   return (
-    <div className="ring-gradient relative overflow-hidden rounded-3xl bg-white/[0.04] p-4 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6">
-      <div className="pointer-events-none absolute -right-20 -top-24 size-56 rounded-full bg-indigo-600/25 blur-3xl" />
+    <div className="ring-gradient relative overflow-hidden rounded-3xl bg-[#fffdf5] p-4 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6">
+      <div className="pointer-events-none absolute -right-20 -top-24 size-56 rounded-full bg-amber-300/25 blur-3xl" />
 
       <div className="relative flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold text-white">
+        <h2 className="text-lg font-semibold text-[#3f3000]">
           Write a script, hear it instantly
         </h2>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/25 bg-amber-400/10 px-2.5 py-1 text-[11px] font-medium text-amber-200/90">
-          <span className="size-1.5 rounded-full bg-amber-300" />
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-1 text-[11px] font-medium text-amber-800/90">
+          <span className="size-1.5 rounded-full bg-amber-500" />
           Device voice preview
         </span>
       </div>
@@ -148,17 +148,17 @@ export function VoiceStudio() {
             value={text}
             onChange={(event) => setText(event.target.value)}
             rows={6}
-            className="min-h-36 resize-none rounded-2xl border-white/10 bg-[#0d0a1d]/70 p-4 text-[15px] leading-relaxed text-white placeholder:text-white/30 focus-visible:border-violet-400/60 focus-visible:ring-violet-500/25"
+            className="min-h-36 resize-none rounded-2xl border-[#d9b45a]/50 bg-[#fffdf5] p-4 text-[15px] leading-relaxed text-[#3f3000] placeholder:text-[#8a742f]/70 focus-visible:border-amber-500/60 focus-visible:ring-amber-500/25"
             placeholder="Type or paste your narration script…"
             aria-label="Voice script"
           />
-          <div className="mt-2 flex items-center justify-between text-[11px] text-white/35">
+          <div className="mt-2 flex items-center justify-between text-[11px] text-[#4a3800]/35">
             <span>{text.trim().split(/\s+/).filter(Boolean).length} words</span>
             <span>~{Math.max(1, Math.round(text.trim().split(/\s+/).filter(Boolean).length / 2.6))}s read</span>
           </div>
 
           <div className="mt-3">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
               Try a sample script
             </p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
@@ -167,7 +167,7 @@ export function VoiceStudio() {
                   key={idea.lang}
                   type="button"
                   onClick={() => setText(idea.text)}
-                  className="rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] text-white/60 transition hover:border-violet-400/40 hover:text-white"
+                  className="rounded-full border border-[#d9b45a]/50 bg-[#fffdf5] px-3 py-1.5 text-[11px] text-[#4a3800]/60 transition hover:border-amber-500/60 hover:text-[#3f3000]"
                 >
                   {idea.lang}
                 </button>
@@ -178,7 +178,7 @@ export function VoiceStudio() {
 
         <div className="space-y-3">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
               Voice
             </p>
             <div className="mt-1.5 grid gap-1.5">
@@ -194,16 +194,16 @@ export function VoiceStudio() {
                   className={cn(
                     "flex items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs transition",
                     voiceId === option.id
-                      ? "border-violet-400/60 bg-violet-500/15 text-white"
-                      : "border-white/10 bg-white/[0.03] text-white/60 hover:border-white/20",
+                      ? "border-amber-500/60 bg-amber-300/15 text-[#3f3000]"
+                      : "border-[#d9b45a]/50 bg-[#fffdf5] text-[#4a3800]/60 hover:border-[#c9a13a]/60",
                   )}
                 >
                   <span className="flex items-center gap-2">
-                    <Mic className="size-3.5 text-violet-300" />
+                    <Mic className="size-3.5 text-amber-700" />
                     {option.label}
                   </span>
                   {voiceId === option.id && (
-                    <Check className="size-3.5 text-violet-300" />
+                    <Check className="size-3.5 text-amber-700" />
                   )}
                 </button>
               ))}
@@ -212,10 +212,10 @@ export function VoiceStudio() {
 
           <div>
             <div className="flex items-center justify-between text-[11px]">
-              <span className="font-medium uppercase tracking-wider text-white/40">
+              <span className="font-medium uppercase tracking-wider text-[#4a3800]/40">
                 Speed
               </span>
-              <span className="text-white/55">{rate.toFixed(2)}×</span>
+              <span className="text-[#4a3800]/55">{rate.toFixed(2)}×</span>
             </div>
             <Slider
               value={[rate]}
@@ -231,7 +231,7 @@ export function VoiceStudio() {
             <Button
               type="button"
               onClick={speaking ? stop : speak}
-              className="h-11 rounded-xl brand-gradient text-white"
+              className="h-11 rounded-xl brand-gradient text-[#3f3000]"
             >
               {speaking ? (
                 <>
@@ -250,7 +250,7 @@ export function VoiceStudio() {
               onClick={saveProject}
               disabled={saving}
               variant="outline"
-              className="h-11 rounded-xl border-white/15 bg-white/5 text-white hover:bg-white/10"
+              className="h-11 rounded-xl border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#3f3000] hover:bg-[#f3d98b]/10"
             >
               {saving ? (
                 <Loader2 className="size-4 animate-spin" />
@@ -261,7 +261,7 @@ export function VoiceStudio() {
             </Button>
           </div>
 
-          <p className="text-[11px] leading-relaxed text-white/35">
+          <p className="text-[11px] leading-relaxed text-[#4a3800]/35">
             {supported
               ? "Preview uses your device's built-in voice engine. Studio voice models will be available at launch."
               : "Speech preview is unavailable in this browser, but you can still save the script as a project."}
@@ -270,12 +270,12 @@ export function VoiceStudio() {
       </div>
 
       {saved && (
-        <div className="mt-4 animate-fade-up flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.06] p-3.5">
+        <div className="mt-4 animate-fade-up flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-emerald-600/25 bg-emerald-500/[0.06] p-3.5">
           <div className="min-w-0">
-            <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-emerald-300">
+            <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-emerald-700">
               <Check className="size-3.5" /> Saved to My Videos
             </p>
-            <p className="mt-1 truncate text-sm font-medium text-white">
+            <p className="mt-1 truncate text-sm font-medium text-[#3f3000]">
               {saved.title}
             </p>
           </div>
@@ -283,7 +283,7 @@ export function VoiceStudio() {
             <Button
               asChild
               size="sm"
-              className="rounded-lg brand-gradient text-white"
+              className="rounded-lg brand-gradient text-[#3f3000]"
             >
               <Link href={`/videos/${saved.id}`}>Open</Link>
             </Button>
@@ -291,7 +291,7 @@ export function VoiceStudio() {
               asChild
               size="sm"
               variant="outline"
-              className="rounded-lg border-white/15 bg-white/5 text-white"
+              className="rounded-lg border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#3f3000]"
             >
               <Link href={`/videos/${saved.id}/download`}>
                 <Download className="size-3.5" />

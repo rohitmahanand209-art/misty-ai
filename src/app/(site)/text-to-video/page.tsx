@@ -79,15 +79,15 @@ export default function TextToVideoPage() {
   return (
     <div className="mx-auto w-full max-w-7xl px-4 pb-6 pt-8 sm:px-6 sm:pt-12 lg:px-8">
       <div className="max-w-3xl">
-        <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-3 py-1.5 text-[11px] font-medium text-violet-200">
+        <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/60 bg-amber-300/10 px-3 py-1.5 text-[11px] font-medium text-amber-700">
           <Sparkles className="size-3.5" />
           Text to Video
         </div>
-        <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+        <h1 className="mt-4 text-3xl font-semibold leading-tight tracking-tight text-[#3f3000] sm:text-5xl">
           Type an idea. Get a{" "}
           <span className="text-gradient">cinematic video.</span>
         </h1>
-        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-white/55 sm:text-base">
+        <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-[#4a3800]/55 sm:text-base">
           Describe the scene, choose a style and let Misty AI build the demo
           clip. Add Hindi or English narration without leaving the page.
         </p>
@@ -97,9 +97,9 @@ export default function TextToVideoPage() {
         <PromptStudio mode="text" />
 
         <aside className="space-y-4">
-          <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Wand2 className="size-4 text-violet-300" />
+          <div className="rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#3f3000]">
+              <Wand2 className="size-4 text-amber-700" />
               Prompt tips
             </h2>
             <div className="mt-3 space-y-3">
@@ -107,14 +107,14 @@ export default function TextToVideoPage() {
                 const Icon = tip.icon;
                 return (
                   <div key={tip.title} className="flex gap-2.5">
-                    <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-violet-200">
+                    <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-lg border border-[#d9b45a]/50 bg-[#f3d98b]/5 text-amber-700">
                       <Icon className="size-3.5" />
                     </span>
                     <div>
-                      <p className="text-xs font-medium text-white">
+                      <p className="text-xs font-medium text-[#3f3000]">
                         {tip.title}
                       </p>
-                      <p className="mt-0.5 text-[11px] leading-relaxed text-white/45">
+                      <p className="mt-0.5 text-[11px] leading-relaxed text-[#4a3800]/45">
                         {tip.desc}
                       </p>
                     </div>
@@ -124,9 +124,9 @@ export default function TextToVideoPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-            <h2 className="text-sm font-semibold text-white">Need inspiration?</h2>
-            <p className="mt-1 text-[11px] leading-relaxed text-white/45">
+          <div className="rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4">
+            <h2 className="text-sm font-semibold text-[#3f3000]">Need inspiration?</h2>
+            <p className="mt-1 text-[11px] leading-relaxed text-[#4a3800]/45">
               Browse prompt examples below, then paste your favourite into the
               studio.
             </p>
@@ -134,7 +134,7 @@ export default function TextToVideoPage() {
               asChild
               variant="outline"
               size="sm"
-              className="mt-3 w-full rounded-lg border-white/15 bg-white/5 text-white hover:bg-white/10"
+              className="mt-3 w-full rounded-lg border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#3f3000] hover:bg-[#f3d98b]/10"
             >
               <Link href="/cartoon-video">
                 <Clapperboard className="size-3.5" />
@@ -147,7 +147,7 @@ export default function TextToVideoPage() {
 
       <section className="mt-12">
         <div className="flex items-end justify-between gap-3">
-          <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+          <h2 className="text-xl font-semibold tracking-tight text-[#3f3000] sm:text-2xl">
             Prompt examples that work well
           </h2>
         </div>
@@ -155,12 +155,12 @@ export default function TextToVideoPage() {
           {EXAMPLES.map((example) => (
             <div
               key={example.title}
-              className="rounded-2xl border border-white/8 bg-white/[0.03] p-4 transition hover:border-violet-400/25"
+              className="rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4 transition hover:border-amber-500/60"
             >
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-violet-300/80">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-amber-700">
                 {example.title}
               </p>
-              <p className="mt-2 text-[13px] leading-relaxed text-white/60">
+              <p className="mt-2 text-[13px] leading-relaxed text-[#4a3800]/60">
                 “{example.prompt}”
               </p>
             </div>
@@ -172,18 +172,18 @@ export default function TextToVideoPage() {
         <RecentShowcase />
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/8 bg-gradient-to-r from-violet-600/15 to-blue-600/15 p-5">
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#d9b45a]/40 bg-gradient-to-r from-amber-300/15 to-amber-400/15 p-5">
         <div>
-          <p className="text-sm font-semibold text-white">
+          <p className="text-sm font-semibold text-[#3f3000]">
             Want to animate a photo instead?
           </p>
-          <p className="mt-1 text-xs text-white/50">
+          <p className="mt-1 text-xs text-[#4a3800]/50">
             Upload any image and add motion, zoom and narration.
           </p>
         </div>
         <Button
           asChild
-          className="rounded-xl brand-gradient text-white"
+          className="rounded-xl brand-gradient text-[#3f3000]"
         >
           <Link href="/image-to-video">
             Image to Video

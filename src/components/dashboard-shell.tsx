@@ -73,14 +73,14 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
             className={cn(
               "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition",
               active
-                ? "bg-white/10 text-white"
-                : "text-white/60 hover:bg-white/5 hover:text-white",
+                ? "bg-[#f3d98b]/10 text-[#3f3000]"
+                : "text-[#4a3800]/60 hover:bg-[#f3d98b]/5 hover:text-[#3f3000]",
             )}
           >
             <Icon
               className={cn(
                 "size-4",
-                active ? "text-violet-300" : "text-white/40",
+                active ? "text-amber-700" : "text-[#4a3800]/40",
               )}
             />
             {item.label}
@@ -94,11 +94,11 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
           className={cn(
             "flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition",
             pathname === "/admin"
-              ? "bg-white/10 text-white"
-              : "text-white/60 hover:bg-white/5 hover:text-white",
+              ? "bg-[#f3d98b]/10 text-[#3f3000]"
+              : "text-[#4a3800]/60 hover:bg-[#f3d98b]/5 hover:text-[#3f3000]",
           )}
         >
-          <ShieldCheck className="size-4 text-violet-300" />
+          <ShieldCheck className="size-4 text-amber-700" />
           Admin Dashboard
         </Link>
       )}
@@ -126,23 +126,23 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         <Brand href="/dashboard" compact />
       </div>
       <div className="flex-1 overflow-y-auto px-3 pb-3">
-        <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-white/25">
+        <p className="px-3 pb-2 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#4a3800]/25">
           Workspace
         </p>
         <NavList onNavigate={onNavigate} />
 
         {user && (
-          <div className="mt-5 rounded-2xl border border-violet-400/20 bg-gradient-to-br from-violet-600/20 to-blue-600/10 p-3.5">
-            <div className="flex items-center justify-between text-[11px] text-white/60">
+          <div className="mt-5 rounded-2xl border border-amber-500/60 bg-gradient-to-br from-amber-300/20 to-amber-400/10 p-3.5">
+            <div className="flex items-center justify-between text-[11px] text-[#4a3800]/60">
               <span className="flex items-center gap-1.5">
-                <Wand2 className="size-3.5 text-violet-300" />
+                <Wand2 className="size-3.5 text-amber-700" />
                 {plan} plan
               </span>
               <span>
                 {videosUsed}/{planLimit.videos} this {planLimit.period}
               </span>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[#f3d98b]/10">
               <div
                 className="h-full rounded-full brand-gradient"
                 style={{
@@ -153,7 +153,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
             <Button
               asChild
               size="sm"
-              className="mt-3 w-full rounded-lg brand-gradient text-[11px] text-white"
+              className="mt-3 w-full rounded-lg brand-gradient text-[11px] text-[#3f3000]"
             >
               <Link href="/pricing" onClick={onNavigate}>
                 Upgrade plan
@@ -163,23 +163,23 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         )}
       </div>
 
-      <div className="border-t border-white/5 p-3">
+      <div className="border-t border-[#d9b45a]/40 p-3">
         {user ? (
           <div className="flex items-center gap-2.5 rounded-xl px-2 py-2">
             <Avatar className="size-8">
-              <AvatarFallback className="brand-gradient text-[11px] font-semibold text-white">
+              <AvatarFallback className="brand-gradient text-[11px] font-semibold text-[#3f3000]">
                 {initials(user.name)}
               </AvatarFallback>
             </Avatar>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium text-white">
+              <p className="truncate text-xs font-medium text-[#3f3000]">
                 {user.name}
               </p>
-              <p className="truncate text-[10px] text-white/40">{user.email}</p>
+              <p className="truncate text-[10px] text-[#4a3800]/40">{user.email}</p>
             </div>
             <button
               onClick={signOut}
-              className="grid size-8 place-items-center rounded-lg text-white/40 hover:bg-white/5 hover:text-rose-300"
+              className="grid size-8 place-items-center rounded-lg text-[#4a3800]/40 hover:bg-[#f3d98b]/5 hover:text-rose-600"
               aria-label="Sign out"
             >
               <LogOut className="size-4" />
@@ -188,7 +188,7 @@ function SidebarBody({ onNavigate }: { onNavigate?: () => void }) {
         ) : (
           <Button
             asChild
-            className="w-full rounded-xl brand-gradient text-white"
+            className="w-full rounded-xl brand-gradient text-[#3f3000]"
           >
             <Link href="/login" onClick={onNavigate}>
               Log in
@@ -236,35 +236,35 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
         <div className="pointer-events-none absolute inset-0 grid-bg" />
         <div className="relative w-full max-w-md text-center">
           <Brand className="justify-center" />
-          <div className="mt-6 rounded-3xl border border-white/8 bg-white/[0.04] p-6 backdrop-blur-xl sm:p-8">
-            <span className="mx-auto grid size-12 place-items-center rounded-2xl brand-gradient text-white shadow-lg shadow-violet-900/40">
+          <div className="mt-6 rounded-3xl border border-[#d9b45a]/40 bg-[#fffdf5] p-6 backdrop-blur-xl sm:p-8">
+            <span className="mx-auto grid size-12 place-items-center rounded-2xl brand-gradient text-[#3f3000] shadow-lg shadow-amber-900/25">
               <Clapperboard className="size-6" />
             </span>
-            <h1 className="mt-4 text-xl font-semibold text-white">
+            <h1 className="mt-4 text-xl font-semibold text-[#3f3000]">
               Sign in to open your studio
             </h1>
-            <p className="mt-2 text-sm text-white/50">
+            <p className="mt-2 text-sm text-[#4a3800]/50">
               Your dashboard keeps your demo videos, credits and plan in one
               place. Use a demo account to look around instantly.
             </p>
             <div className="mt-5 flex flex-col gap-2">
               <Button
                 asChild
-                className="h-11 rounded-xl brand-gradient text-white"
+                className="h-11 rounded-xl brand-gradient text-[#3f3000]"
               >
                 <Link href="/login">Log in</Link>
               </Button>
               <Button
                 asChild
                 variant="outline"
-                className="h-11 rounded-xl border-white/15 bg-white/5 text-white hover:bg-white/10"
+                className="h-11 rounded-xl border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#3f3000] hover:bg-[#f3d98b]/10"
               >
                 <Link href="/signup">Create free account</Link>
               </Button>
               <button
                 type="button"
                 onClick={() => signIn("aarav@mistyai.app", "demo123")}
-                className="mt-1 text-[11px] text-violet-300 hover:text-violet-200"
+                className="mt-1 text-[11px] text-amber-700 hover:text-amber-700"
               >
                 Continue with demo creator account
               </button>
@@ -272,7 +272,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
           </div>
           <Link
             href="/"
-            className="mt-4 inline-block text-xs text-white/40 hover:text-white"
+            className="mt-4 inline-block text-xs text-[#4a3800]/40 hover:text-[#3f3000]"
           >
             ← Back to website
           </Link>
@@ -283,19 +283,19 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen">
-      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-white/5 bg-[#0a0817]/70 backdrop-blur-xl lg:block">
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-[#d9b45a]/40 bg-[#fdf3d3]/85 backdrop-blur-xl lg:block">
         <SidebarBody />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-white/5 bg-[#0b0917]/80 px-4 backdrop-blur-xl lg:hidden">
+        <header className="sticky top-0 z-40 flex h-14 items-center justify-between gap-3 border-b border-[#d9b45a]/40 bg-[#fff8e6]/92 px-4 backdrop-blur-xl lg:hidden">
           <Brand href="/dashboard" compact />
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button
                 variant="outline"
                 size="icon"
-                className="rounded-full border-white/10 bg-white/5 text-white"
+                className="rounded-full border-[#d9b45a]/50 bg-[#f3d98b]/5 text-[#3f3000]"
                 aria-label="Open dashboard menu"
               >
                 <Menu className="size-5" />
@@ -303,7 +303,7 @@ export function DashboardShell({ children }: { children: React.ReactNode }) {
             </SheetTrigger>
             <SheetContent
               side="left"
-              className="w-[80vw] max-w-xs border-white/10 bg-[#0d0a1d] p-0"
+              className="w-[80vw] max-w-xs border-[#d9b45a]/50 bg-[#fff8e6] p-0"
             >
               <SheetHeader className="sr-only">
                 <SheetTitle>Dashboard menu</SheetTitle>

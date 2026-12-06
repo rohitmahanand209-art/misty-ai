@@ -27,10 +27,10 @@ export type DemoVideo = {
   gradient: string;
   resolution: string;
   sizeLabel: string;
-  source?: "demo" | "procedural";
-  motion?: "simulated";
+  source?: "demo" | "procedural" | "illustration";
+  motion?: "simulated" | "animated";
   /** Which video provider produced this render, when known. */
-  provider?: "procedural" | "pixverse-v6";
+  provider?: "procedural" | "illustration" | "pixverse-v6";
 };
 
 export const VIDEO_SECONDS = 10;
@@ -87,19 +87,19 @@ export const MODE_LABELS: Record<VideoMode, string> = {
 };
 
 export const MODE_ACCENTS: Record<VideoMode, string> = {
-  text: "from-violet-500 to-indigo-500",
-  image: "from-blue-500 to-cyan-400",
-  cartoon: "from-fuchsia-500 to-purple-500",
-  voice: "from-indigo-500 to-sky-400",
+  text: "from-yellow-400 to-amber-500",
+  image: "from-amber-400 to-yellow-500",
+  cartoon: "from-yellow-300 to-amber-400",
+  voice: "from-amber-300 to-yellow-400",
 };
 
 export const GRADIENTS = [
-  "linear-gradient(135deg,#7c3aed 0%,#4f46e5 45%,#0ea5e9 100%)",
-  "linear-gradient(135deg,#c026d3 0%,#7c3aed 55%,#2563eb 100%)",
-  "linear-gradient(135deg,#0ea5e9 0%,#6366f1 55%,#a855f7 100%)",
-  "linear-gradient(135deg,#8b5cf6 0%,#3b82f6 50%,#06b6d4 100%)",
-  "linear-gradient(135deg,#f472b6 0%,#a855f7 50%,#4f46e5 100%)",
-  "linear-gradient(135deg,#312e81 0%,#6d28d9 45%,#2563eb 100%)",
+  "linear-gradient(135deg,#fbbf24 0%,#f59e0b 45%,#d97706 100%)",
+  "linear-gradient(135deg,#fde047 0%,#facc15 55%,#f59e0b 100%)",
+  "linear-gradient(135deg,#f59e0b 0%,#fbbf24 55%,#eab308 100%)",
+  "linear-gradient(135deg,#facc15 0%,#f59e0b 50%,#b45309 100%)",
+  "linear-gradient(135deg,#fde68a 0%,#fbbf24 50%,#d97706 100%)",
+  "linear-gradient(135deg,#b45309 0%,#d97706 45%,#facc15 100%)",
 ];
 
 export const STYLES = [

@@ -37,28 +37,28 @@ const TOOLS = [
     icon: Sparkles,
     title: "Text to Video",
     desc: "Describe a scene and watch it become a cinematic clip.",
-    tint: "from-violet-500/25 to-indigo-500/10",
+    tint: "from-amber-300/25 to-amber-400/10",
   },
   {
     href: "/image-to-video",
     icon: ImageIcon,
     title: "Image to Video",
     desc: "Upload a photo and add gentle motion, zoom and light.",
-    tint: "from-blue-500/25 to-cyan-400/10",
+    tint: "from-amber-300/25 to-amber-400/10",
   },
   {
     href: "/cartoon-video",
     icon: Palette,
     title: "Cartoon Maker",
     desc: "Turn stories into anime, 3D or storybook cartoons.",
-    tint: "from-fuchsia-500/25 to-purple-500/10",
+    tint: "from-amber-300/25 to-amber-400/10",
   },
   {
     href: "/voice",
     icon: Mic,
     title: "Hindi + English Voice",
     desc: "Natural narration for reels, ads and explainers.",
-    tint: "from-indigo-500/25 to-sky-400/10",
+    tint: "from-amber-300/25 to-amber-400/10",
   },
 ];
 
@@ -171,27 +171,27 @@ export default function HomePage() {
         className="relative mx-auto w-full max-w-3xl scroll-mt-24 px-4 pb-10 pt-2 sm:px-6 lg:px-8"
       >
         <PromptStudio compact />
-        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-white/40">
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-[11px] text-[#4a3800]/40">
           <span className="flex items-center gap-1">
-            <Check className="size-3 text-emerald-400" /> No card needed
+            <Check className="size-3 text-emerald-700" /> No card needed
           </span>
           <span className="flex items-center gap-1">
-            <Check className="size-3 text-emerald-400" /> Works on Android
+            <Check className="size-3 text-emerald-700" /> Works on Android
           </span>
           <span className="flex items-center gap-1">
-            <Check className="size-3 text-emerald-400" /> Hindi + English
+            <Check className="size-3 text-emerald-700" /> Hindi + English
           </span>
         </div>
       </section>
 
       <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-2xl border border-white/8 bg-white/[0.02] px-6 py-5 text-xs text-white/35">
-          <span className="font-medium uppercase tracking-[0.18em] text-white/45">
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-3 rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] px-6 py-5 text-xs text-[#4a3800]/35">
+          <span className="font-medium uppercase tracking-[0.18em] text-[#4a3800]/45">
             Built for
           </span>
           {["YouTube Shorts", "Instagram Reels", "WhatsApp Status", "Product Ads", "Kids Channels"].map(
             (item) => (
-              <span key={item} className="font-medium text-white/55">
+              <span key={item} className="font-medium text-[#4a3800]/55">
                 {item}
               </span>
             ),
@@ -202,14 +202,14 @@ export default function HomePage() {
       <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
               The studio
             </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-3xl">
               Four ways to make your next video
             </h2>
           </div>
-          <p className="max-w-md text-sm text-white/50">
+          <p className="max-w-md text-sm text-[#4a3800]/50">
             Each tool shares the same simple flow: prompt, preview, download.
           </p>
         </div>
@@ -221,18 +221,18 @@ export default function HomePage() {
               <Link
                 key={tool.href}
                 href={tool.href}
-                className={`group relative overflow-hidden rounded-2xl border border-white/8 bg-gradient-to-br ${tool.tint} p-5 transition hover:-translate-y-1 hover:border-violet-400/30`}
+                className={`group relative overflow-hidden rounded-2xl border border-[#d9b45a]/40 bg-gradient-to-br ${tool.tint} p-5 transition hover:-translate-y-1 hover:border-amber-500/60`}
               >
-                <span className="grid size-11 place-items-center rounded-xl border border-white/15 bg-white/10 text-white">
+                <span className="grid size-11 place-items-center rounded-xl border border-[#c9a13a]/60 bg-[#f3d98b]/10 text-[#3f3000]">
                   <Icon className="size-5" />
                 </span>
-                <h3 className="mt-4 text-base font-semibold text-white">
+                <h3 className="mt-4 text-base font-semibold text-[#3f3000]">
                   {tool.title}
                 </h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-white/55">
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[#4a3800]/55">
                   {tool.desc}
                 </p>
-                <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-violet-200">
+                <span className="mt-4 inline-flex items-center gap-1 text-xs font-medium text-amber-700">
                   Open tool
                   <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" />
                 </span>
@@ -251,12 +251,12 @@ export default function HomePage() {
         data-reveal
         className="mx-auto w-full max-w-7xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8"
       >
-        <div className="rounded-3xl border border-white/8 bg-white/[0.025] p-6 sm:p-10">
+        <div className="rounded-3xl border border-[#d9b45a]/40 bg-[#fffdf5] p-6 sm:p-10">
           <div className="max-w-2xl">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
               How it works
             </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-3xl">
               From an idea to a clip in three steps
             </h2>
           </div>
@@ -266,17 +266,17 @@ export default function HomePage() {
               return (
                 <div key={step.title} className="relative">
                   <div className="flex items-center gap-3">
-                    <span className="grid size-10 place-items-center rounded-xl brand-gradient text-white shadow-lg shadow-violet-900/40">
+                    <span className="grid size-10 place-items-center rounded-xl brand-gradient text-[#3f3000] shadow-lg shadow-amber-900/25">
                       <Icon className="size-5" />
                     </span>
-                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-white/30">
+                    <span className="text-xs font-semibold uppercase tracking-[0.16em] text-[#4a3800]/30">
                       Step {index + 1}
                     </span>
                   </div>
-                  <h3 className="mt-3.5 text-base font-semibold text-white">
+                  <h3 className="mt-3.5 text-base font-semibold text-[#3f3000]">
                     {step.title}
                   </h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-white/55">
+                  <p className="mt-1.5 text-[13px] leading-relaxed text-[#4a3800]/55">
                     {step.desc}
                   </p>
                 </div>
@@ -289,31 +289,31 @@ export default function HomePage() {
       <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-2">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
               AI voice
             </p>
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-3xl">
               Hindi and English narration that sounds human
             </h2>
-            <p className="mt-3 max-w-lg text-sm leading-relaxed text-white/55">
+            <p className="mt-3 max-w-lg text-sm leading-relaxed text-[#4a3800]/55">
               Add a voice over to any project in one tap. Choose a language and
               tone, preview it instantly, then drop it into your clip.
             </p>
-            <ul className="mt-5 space-y-2.5 text-sm text-white/65">
+            <ul className="mt-5 space-y-2.5 text-sm text-[#4a3800]/65">
               {[
                 "Male and female voices in both languages",
                 "Adjustable pacing for reels and explainers",
                 "Works without an account for quick previews",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <Check className="mt-0.5 size-4 shrink-0 text-emerald-400" />
+                  <Check className="mt-0.5 size-4 shrink-0 text-emerald-700" />
                   {item}
                 </li>
               ))}
             </ul>
             <Button
               asChild
-              className="mt-6 rounded-xl brand-gradient text-white shadow-lg shadow-violet-900/40"
+              className="mt-6 rounded-xl brand-gradient text-[#3f3000] shadow-lg shadow-amber-900/25"
             >
               <Link href="/voice">
                 <Mic className="size-4" />
@@ -321,10 +321,10 @@ export default function HomePage() {
               </Link>
             </Button>
           </div>
-          <div className="ring-gradient rounded-3xl bg-white/[0.03] p-4 sm:p-5">
+          <div className="ring-gradient rounded-3xl bg-[#fffdf5] p-4 sm:p-5">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-sm font-medium text-white">Voice preview</p>
-              <span className="rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-white/50">
+              <p className="text-sm font-medium text-[#3f3000]">Voice preview</p>
+              <span className="rounded-full border border-[#d9b45a]/50 bg-[#f3d98b]/5 px-2 py-0.5 text-[10px] text-[#4a3800]/50">
                 Live device sample
               </span>
             </div>
@@ -335,10 +335,10 @@ export default function HomePage() {
 
       <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
             Why Misty
           </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-3xl">
             Everything you need, nothing you don&apos;t
           </h2>
         </div>
@@ -348,15 +348,15 @@ export default function HomePage() {
             return (
               <div
                 key={feature.title}
-                className="rounded-2xl border border-white/8 bg-white/[0.025] p-5 transition hover:border-violet-400/25 hover:bg-white/[0.04]"
+                className="rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-5 transition hover:border-amber-500/60 hover:bg-[#fffdf5]"
               >
-                <span className="grid size-10 place-items-center rounded-xl border border-violet-400/25 bg-violet-500/15 text-violet-200">
+                <span className="grid size-10 place-items-center rounded-xl border border-amber-500/60 bg-amber-300/15 text-amber-700">
                   <Icon className="size-5" />
                 </span>
-                <h3 className="mt-3.5 text-sm font-semibold text-white">
+                <h3 className="mt-3.5 text-sm font-semibold text-[#3f3000]">
                   {feature.title}
                 </h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-white/50">
+                <p className="mt-1.5 text-[13px] leading-relaxed text-[#4a3800]/50">
                   {feature.desc}
                 </p>
               </div>
@@ -366,16 +366,16 @@ export default function HomePage() {
       </section>
 
       <section data-reveal className="mx-auto w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="rounded-3xl border border-white/8 bg-gradient-to-br from-violet-600/15 via-transparent to-blue-600/15 p-6 sm:p-10">
+        <div className="rounded-3xl border border-[#d9b45a]/40 bg-gradient-to-br from-amber-300/15 via-transparent to-amber-400/15 p-6 sm:p-10">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
                 Pricing
               </p>
-              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-3xl">
                 Start free, upgrade when you grow
               </h2>
-              <p className="mt-2 max-w-lg text-sm text-white/50">
+              <p className="mt-2 max-w-lg text-sm text-[#4a3800]/50">
                 Plans are previews only in this demo. No payment gateway is
                 connected and nothing is charged.
               </p>
@@ -383,7 +383,7 @@ export default function HomePage() {
             <Button
               asChild
               variant="outline"
-              className="rounded-xl border-white/15 bg-white/5 text-white hover:bg-white/10"
+              className="rounded-xl border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#3f3000] hover:bg-[#f3d98b]/10"
             >
               <Link href="/pricing">
                 Compare all plans
@@ -397,25 +397,25 @@ export default function HomePage() {
                 key={plan.name}
                 className={`relative rounded-2xl border p-5 ${
                   plan.highlight
-                    ? "border-violet-400/40 bg-violet-500/10"
-                    : "border-white/8 bg-white/[0.03]"
+                    ? "border-amber-500/60 bg-amber-300/10"
+                    : "border-[#d9b45a]/40 bg-[#fffdf5]"
                 }`}
               >
                 {plan.highlight && (
-                  <span className="absolute -top-2.5 left-4 rounded-full brand-gradient px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-white">
+                  <span className="absolute -top-2.5 left-4 rounded-full brand-gradient px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-[#3f3000]">
                     Popular
                   </span>
                 )}
-                <p className="text-sm font-semibold text-white">{plan.name}</p>
-                <p className="mt-1 text-xs text-white/45">{plan.tagline}</p>
-                <p className="mt-3 text-2xl font-semibold text-white">
+                <p className="text-sm font-semibold text-[#3f3000]">{plan.name}</p>
+                <p className="mt-1 text-xs text-[#4a3800]/45">{plan.tagline}</p>
+                <p className="mt-3 text-2xl font-semibold text-[#3f3000]">
                   {plan.monthly === 0 ? "₹0" : `₹${plan.monthly}`}
-                  <span className="text-xs font-normal text-white/40"> /mo</span>
+                  <span className="text-xs font-normal text-[#4a3800]/40"> /mo</span>
                 </p>
-                <ul className="mt-3 space-y-1.5 text-xs text-white/55">
+                <ul className="mt-3 space-y-1.5 text-xs text-[#4a3800]/55">
                   {plan.features.slice(0, 3).map((item) => (
                     <li key={item} className="flex items-start gap-1.5">
-                      <Check className="mt-0.5 size-3 shrink-0 text-emerald-400" />
+                      <Check className="mt-0.5 size-3 shrink-0 text-emerald-700" />
                       {item}
                     </li>
                   ))}
@@ -425,8 +425,8 @@ export default function HomePage() {
                   variant={plan.highlight ? "default" : "outline"}
                   className={`mt-4 w-full rounded-xl ${
                     plan.highlight
-                      ? "brand-gradient text-white"
-                      : "border-white/15 bg-white/5 text-white hover:bg-white/10"
+                      ? "brand-gradient text-[#3f3000]"
+                      : "border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#3f3000] hover:bg-[#f3d98b]/10"
                   }`}
                 >
                   <Link href="/pricing">{plan.cta}</Link>
@@ -442,25 +442,25 @@ export default function HomePage() {
           {TESTIMONIALS.map((item) => (
             <figure
               key={item.name}
-              className="rounded-2xl border border-white/8 bg-white/[0.03] p-5"
+              className="rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-5"
             >
-              <div className="flex gap-0.5 text-amber-300">
+              <div className="flex gap-0.5 text-amber-700">
                 {Array.from({ length: 5 }).map((_, index) => (
                   <Star key={index} className="size-3.5 fill-current" />
                 ))}
               </div>
-              <blockquote className="mt-3 text-[13px] leading-relaxed text-white/70">
+              <blockquote className="mt-3 text-[13px] leading-relaxed text-[#4a3800]/70">
                 “{item.quote}”
               </blockquote>
               <figcaption className="mt-4 flex items-center gap-2.5">
-                <span className="grid size-8 place-items-center rounded-full brand-gradient text-xs font-semibold text-white">
+                <span className="grid size-8 place-items-center rounded-full brand-gradient text-xs font-semibold text-[#3f3000]">
                   {item.name[0]}
                 </span>
                 <span>
-                  <span className="block text-xs font-medium text-white">
+                  <span className="block text-xs font-medium text-[#3f3000]">
                     {item.name}
                   </span>
-                  <span className="block text-[11px] text-white/40">
+                  <span className="block text-[11px] text-[#4a3800]/40">
                     {item.role}
                   </span>
                 </span>
@@ -476,28 +476,28 @@ export default function HomePage() {
         className="mx-auto w-full max-w-4xl scroll-mt-24 px-4 py-16 sm:px-6 lg:px-8"
       >
         <div className="text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
             FAQ
           </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-3xl">
             Questions, answered
           </h2>
         </div>
         <Accordion
           type="single"
           collapsible
-          className="mt-6 rounded-2xl border border-white/8 bg-white/[0.025] px-4 sm:px-6"
+          className="mt-6 rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] px-4 sm:px-6"
         >
           {FAQS.map((faq, index) => (
             <AccordionItem
               key={faq.q}
               value={`faq-${index}`}
-              className="border-white/8"
+              className="border-[#d9b45a]/40"
             >
-              <AccordionTrigger className="text-left text-sm font-medium text-white hover:no-underline">
+              <AccordionTrigger className="text-left text-sm font-medium text-[#3f3000] hover:no-underline">
                 {faq.q}
               </AccordionTrigger>
-              <AccordionContent className="text-[13px] leading-relaxed text-white/55">
+              <AccordionContent className="text-[13px] leading-relaxed text-[#4a3800]/55">
                 {faq.a}
               </AccordionContent>
             </AccordionItem>
@@ -508,10 +508,10 @@ export default function HomePage() {
       <section data-reveal className="mx-auto w-full max-w-7xl px-4 pb-8 pt-6 sm:px-6 lg:px-8">
         <div className="relative overflow-hidden rounded-3xl brand-gradient p-8 text-center sm:p-12">
           <div className="pointer-events-none absolute inset-0 opacity-25 [background-image:radial-gradient(circle_at_20%_20%,#fff_0,transparent_40%),radial-gradient(circle_at_80%_60%,#fff_0,transparent_35%)]" />
-          <h2 className="relative text-2xl font-semibold tracking-tight text-white sm:text-4xl">
+          <h2 className="relative text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-4xl">
             Your next video starts with one sentence.
           </h2>
-          <p className="relative mx-auto mt-3 max-w-xl text-sm text-white/80 sm:text-base">
+          <p className="relative mx-auto mt-3 max-w-xl text-sm text-[#4a3800]/80 sm:text-base">
             Open the studio, type an idea and see the Misty AI experience in
             under a minute. Free to try on any Android phone.
           </p>
@@ -519,7 +519,7 @@ export default function HomePage() {
             <Button
               asChild
               size="lg"
-              className="h-12 rounded-xl bg-white px-6 text-[15px] font-semibold text-violet-700 hover:bg-white/90"
+              className="h-12 rounded-xl bg-[#fffdf5] px-6 text-[15px] font-semibold text-amber-700 hover:bg-[#f3d98b]/90"
             >
               <Link href="/signup">
                 <Sparkles className="size-5" />
@@ -530,7 +530,7 @@ export default function HomePage() {
               asChild
               size="lg"
               variant="outline"
-              className="h-12 rounded-xl border-white/40 bg-white/10 px-6 text-[15px] text-white hover:bg-white/20"
+              className="h-12 rounded-xl border-[#c9a13a]/70 bg-[#f3d98b]/10 px-6 text-[15px] text-[#3f3000] hover:bg-[#f3d98b]/20"
             >
               <Link href="/dashboard">
                 <LayoutDashboard className="size-4" />

@@ -20,20 +20,20 @@ export function RecentShowcase() {
     <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-violet-300/90">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-amber-700">
             Made with Misty
           </p>
-          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h2 className="mt-2 text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-3xl">
             Sample clips from the studio
           </h2>
-          <p className="mt-2 max-w-xl text-sm text-white/50">
+          <p className="mt-2 max-w-xl text-sm text-[#4a3800]/50">
             Demo previews that ship with your workspace so you can explore the
             experience before the AI render engine goes live.
           </p>
         </div>
         <Link
           href="/my-videos"
-          className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/75 transition hover:bg-white/10 hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[#d9b45a]/50 bg-[#f3d98b]/5 px-4 py-2 text-sm text-[#4a3800]/75 transition hover:bg-[#f3d98b]/10 hover:text-[#3f3000]"
         >
           View all videos
           <ArrowRight className="size-4" />

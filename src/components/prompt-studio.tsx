@@ -91,7 +91,12 @@ export function PromptStudio({
   const limitReached = videosUsed >= planLimit.videos;
   const canLive = user?.role === "admin";
   const [liveMode, setLiveMode] = useState(false);
-  const provider = canLive && liveMode ? "procedural" : "demo";
+  const [illustrationMode, setIllustrationMode] = useState(false);
+  const provider = illustrationMode
+    ? "illustration"
+    : canLive && liveMode
+      ? "procedural"
+      : "demo";
   const {
     status,
     progress,
@@ -148,47 +153,67 @@ export function PromptStudio({
   return (
     <section
       className={cn(
-        "ring-gradient relative min-w-0 overflow-hidden rounded-3xl bg-white/[0.04] p-4 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6",
+        "ring-gradient relative min-w-0 overflow-hidden rounded-3xl bg-[#fffdf5] p-4 shadow-2xl shadow-black/40 backdrop-blur-xl sm:p-6",
         compact ? "" : "sm:p-7",
       )}
     >
-      <div className="pointer-events-none absolute -right-16 -top-20 size-52 rounded-full bg-violet-600/25 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 -left-16 size-52 rounded-full bg-blue-500/20 blur-3xl" />
+      <div className="pointer-events-none absolute -right-16 -top-20 size-52 rounded-full bg-amber-300/25 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 -left-16 size-52 rounded-full bg-amber-300/20 blur-3xl" />
 
       <div className="relative flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-violet-300/90">
+          <div className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-amber-700">
             <Wand2 className="size-3.5" />
             AI Video Studio
           </div>
-          <h2 className="mt-1 text-lg font-semibold text-white sm:text-xl">
+          <h2 className="mt-1 text-lg font-semibold text-[#3f3000] sm:text-xl">
             {heading ?? "Describe your video"}
           </h2>
           {!compact && (
-            <p className="mt-1 max-w-md text-sm text-white/50">
+            <p className="mt-1 max-w-md text-sm text-[#4a3800]/50">
               {subheading ??
                 "Write what you want to see. Misty AI handles the camera, mood and motion."}
             </p>
           )}
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2">
+          <button
+            type="button"
+            onClick={() => setIllustrationMode((value) => !value)}
+            disabled={working}
+            className={cn(
+              "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition disabled:opacity-60",
+              illustrationMode
+                ? "border-amber-500/50 bg-amber-300/10 text-amber-700"
+                : "border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#4a3800]/55 hover:text-[#3f3000]",
+            )}
+            title="Render an original cartoon character whose body, legs, head and trunk really move — drawn and encoded locally"
+          >
+            <span
+              className={cn(
+                "size-1.5 rounded-full",
+                illustrationMode ? "bg-amber-300" : "bg-[#f3d98b]/30",
+              )}
+            />
+            Animated illustration {illustrationMode ? "on" : "off"}
+          </button>
           {canLive && (
             <button
               type="button"
               onClick={() => setLiveMode((value) => !value)}
-              disabled={working}
+              disabled={working || illustrationMode}
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium transition disabled:opacity-60",
                 liveMode
-                  ? "border-emerald-400/40 bg-emerald-400/10 text-emerald-200"
-                  : "border-white/15 bg-white/5 text-white/55 hover:text-white",
+                  ? "border-emerald-600/40 bg-emerald-500/10 text-emerald-700"
+                  : "border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#4a3800]/55 hover:text-[#3f3000]",
               )}
               title="Admin only: render a real video file locally in your browser"
             >
               <span
                 className={cn(
                   "size-1.5 rounded-full",
-                  liveMode ? "bg-emerald-300" : "bg-white/30",
+                  liveMode ? "bg-emerald-300" : "bg-[#f3d98b]/30",
                 )}
               />
               Live render {liveMode ? "on" : "off"}
@@ -198,23 +223,33 @@ export function PromptStudio({
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[11px] font-medium",
               provider === "procedural"
-                ? "border-emerald-400/25 bg-emerald-400/10 text-emerald-200/90"
-                : "border-amber-400/25 bg-amber-400/10 text-amber-200/90",
+                ? "border-emerald-600/25 bg-emerald-500/10 text-emerald-700/90"
+                : provider === "illustration"
+                  ? "border-amber-500/50 bg-amber-300/10 text-amber-700"
+                  : "border-amber-500/25 bg-amber-500/10 text-amber-800/90",
             )}
           >
             <span
               className={cn(
                 "size-1.5 rounded-full",
-                provider === "procedural" ? "bg-emerald-300" : "bg-amber-300",
+                provider === "procedural"
+                  ? "bg-emerald-300"
+                  : provider === "illustration"
+                    ? "bg-amber-300"
+                    : "bg-amber-500",
               )}
             />
-            {provider === "procedural" ? "AI scene render" : "Demo mode"}
+            {provider === "procedural"
+              ? "AI scene render"
+              : provider === "illustration"
+                ? "Animated illustration"
+                : "Demo mode"}
           </span>
         </div>
       </div>
 
       <div className="relative mt-3 flex flex-wrap items-center gap-2 text-[10px]">
-        <span className="font-medium uppercase tracking-wider text-white/35">
+        <span className="font-medium uppercase tracking-wider text-[#4a3800]/35">
           Engine
         </span>
         {listProviders().map((item) => {
@@ -228,19 +263,19 @@ export function PromptStudio({
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-2 py-0.5 font-medium",
                 active
-                  ? "border-emerald-400/30 bg-emerald-400/10 text-emerald-200/90"
-                  : "border-white/10 bg-white/[0.03] text-white/40",
+                  ? "border-emerald-600/30 bg-emerald-500/10 text-emerald-700/90"
+                  : "border-[#d9b45a]/50 bg-[#fffdf5] text-[#4a3800]/40",
               )}
             >
               <span
                 className={cn(
                   "size-1.5 rounded-full",
-                  active ? "bg-emerald-300" : "bg-white/25",
+                  active ? "bg-emerald-300" : "bg-[#f3d98b]/25",
                 )}
               />
               {item.name}
               {!ready && (
-                <span className="text-amber-200/70">· Requires API setup</span>
+                <span className="text-amber-800/70">· Requires API setup</span>
               )}
             </span>
           );
@@ -258,10 +293,10 @@ export function PromptStudio({
           disabled={working}
           rows={compact ? 4 : 5}
           maxLength={MAX_PROMPT_LENGTH}
-          className="min-h-28 resize-none rounded-2xl border-white/10 bg-[#0d0a1d]/70 p-4 text-[15px] leading-relaxed text-white placeholder:text-white/30 focus-visible:border-violet-400/60 focus-visible:ring-violet-500/25 sm:min-h-32 sm:text-base"
+          className="min-h-28 resize-none rounded-2xl border-[#d9b45a]/50 bg-[#fffdf5] p-4 text-[15px] leading-relaxed text-[#3f3000] placeholder:text-[#8a742f]/70 focus-visible:border-amber-500/60 focus-visible:ring-amber-500/25 sm:min-h-32 sm:text-base"
           aria-label="Video prompt"
         />
-        <div className="mt-2 flex items-center justify-between text-[11px] text-white/35">
+        <div className="mt-2 flex items-center justify-between text-[11px] text-[#4a3800]/35">
           <span>
             {prompt.trim().length}/{MAX_PROMPT_LENGTH} characters
           </span>
@@ -278,7 +313,7 @@ export function PromptStudio({
             type="button"
             onClick={() => setPrompt(idea)}
             disabled={working}
-            className="max-w-full truncate rounded-full border border-white/10 bg-white/[0.04] px-3 py-1.5 text-[11px] text-white/60 transition hover:border-violet-400/40 hover:text-white disabled:opacity-50"
+            className="max-w-full truncate rounded-full border border-[#d9b45a]/50 bg-[#fffdf5] px-3 py-1.5 text-[11px] text-[#4a3800]/60 transition hover:border-amber-500/60 hover:text-[#3f3000] disabled:opacity-50"
           >
             {idea}
           </button>
@@ -287,11 +322,11 @@ export function PromptStudio({
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <label className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+          <label className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
             Style
           </label>
           <Select value={style} onValueChange={setStyle} disabled={working}>
-            <SelectTrigger className="h-10 w-full rounded-xl border-white/10 bg-white/[0.04] text-sm text-white">
+            <SelectTrigger className="h-10 w-full rounded-xl border-[#d9b45a]/50 bg-[#fffdf5] text-sm text-[#3f3000]">
               <SelectValue placeholder="Pick a style" />
             </SelectTrigger>
             <SelectContent>
@@ -305,11 +340,11 @@ export function PromptStudio({
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+          <label className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
             Voice over
           </label>
           <Select value={voice} onValueChange={setVoice} disabled={working}>
-            <SelectTrigger className="h-10 w-full rounded-xl border-white/10 bg-white/[0.04] text-sm text-white">
+            <SelectTrigger className="h-10 w-full rounded-xl border-[#d9b45a]/50 bg-[#fffdf5] text-sm text-[#3f3000]">
               <SelectValue placeholder="Pick a voice" />
             </SelectTrigger>
             <SelectContent>
@@ -325,7 +360,7 @@ export function PromptStudio({
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <label className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+          <label className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
             Aspect ratio
           </label>
           <div className="flex gap-1.5">
@@ -338,26 +373,26 @@ export function PromptStudio({
                 className={cn(
                   "flex flex-1 flex-col items-center rounded-xl border px-2 py-2 text-xs transition",
                   aspect === item.value
-                    ? "border-violet-400/60 bg-violet-500/15 text-white"
-                    : "border-white/10 bg-white/[0.03] text-white/55 hover:border-white/20 hover:text-white",
+                    ? "border-amber-500/60 bg-amber-300/15 text-[#3f3000]"
+                    : "border-[#d9b45a]/50 bg-[#fffdf5] text-[#4a3800]/55 hover:border-[#c9a13a]/60 hover:text-[#3f3000]",
                 )}
               >
                 <span className="font-medium">{item.label}</span>
-                <span className="text-[10px] text-white/40">{item.hint}</span>
+                <span className="text-[10px] text-[#4a3800]/40">{item.hint}</span>
               </button>
             ))}
           </div>
         </div>
 
         <div className="space-y-1.5">
-          <label className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+          <label className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
             Duration
           </label>
-          <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/[0.03] px-3 py-2.5">
-            <span className="text-xs font-medium text-white">
+          <div className="flex items-center justify-between rounded-xl border border-[#d9b45a]/50 bg-[#fffdf5] px-3 py-2.5">
+            <span className="text-xs font-medium text-[#3f3000]">
               {VIDEO_SECONDS} seconds
             </span>
-            <span className="text-[10px] text-white/40">
+            <span className="text-[10px] text-[#4a3800]/40">
               Fixed on every plan
             </span>
           </div>
@@ -368,7 +403,7 @@ export function PromptStudio({
         onClick={handleGenerate}
         disabled={working}
         size="lg"
-        className="mt-5 h-12 w-full rounded-xl brand-gradient text-[15px] font-semibold text-white shadow-xl shadow-violet-900/40 transition hover:opacity-95 disabled:opacity-70"
+        className="mt-5 h-12 w-full rounded-xl brand-gradient text-[15px] font-semibold text-[#3f3000] shadow-xl shadow-amber-900/25 transition hover:opacity-95 disabled:opacity-70"
       >
         {working ? (
           <>
@@ -387,7 +422,7 @@ export function PromptStudio({
       <p
         className={cn(
           "mt-2.5 text-center text-[11px] leading-relaxed",
-          limitReached ? "text-amber-200/80" : "text-white/35",
+          limitReached ? "text-amber-800/80" : "text-[#4a3800]/35",
         )}
       >
         {plan} plan · {videosUsed} of {planLimit.videos} videos used this{" "}
@@ -395,29 +430,29 @@ export function PromptStudio({
         {limitReached ? " — limit reached, upgrade to keep creating." : ""}
       </p>
 
-      <p className="mt-1 text-center text-[11px] leading-relaxed text-white/35">
+      <p className="mt-1 text-center text-[11px] leading-relaxed text-[#4a3800]/35">
         {provider === "procedural"
           ? "Scene image from the free Pollinations service (no API key). The 10s video is animated and encoded locally in your browser — nothing is uploaded, and the file stays on this device."
           : "Demo interface only — no real AI render or paid API is called. Your settings are saved locally for preview."}
       </p>
 
       {working && (
-        <div className="mt-4 animate-fade-up rounded-2xl border border-white/10 bg-[#0d0a1d]/60 p-4">
+        <div className="mt-4 animate-fade-up rounded-2xl border border-[#d9b45a]/50 bg-[#fdf6df] p-4">
           <div className="flex items-center justify-between text-xs">
-            <span className="flex items-center gap-2 text-white/75">
-              <Loader2 className="size-3.5 animate-spin text-violet-300" />
+            <span className="flex items-center gap-2 text-[#4a3800]/75">
+              <Loader2 className="size-3.5 animate-spin text-amber-700" />
               {stepLabel}
             </span>
-            <span className="text-white/40">{Math.round(progress)}%</span>
+            <span className="text-[#4a3800]/40">{Math.round(progress)}%</span>
           </div>
-          <Progress value={progress} className="mt-2 h-1.5 bg-white/10" />
-          <div className="mt-3 grid grid-cols-1 gap-1.5 text-[11px] text-white/35 sm:grid-cols-2">
+          <Progress value={progress} className="mt-2 h-1.5 bg-[#f3d98b]/10" />
+          <div className="mt-3 grid grid-cols-1 gap-1.5 text-[11px] text-[#4a3800]/35 sm:grid-cols-2">
             {steps.map((item, index) => (
               <span key={item} className="flex items-center gap-1.5">
                 {index < steps.indexOf(stepLabel) ? (
-                  <Check className="size-3 text-emerald-400" />
+                  <Check className="size-3 text-emerald-700" />
                 ) : (
-                  <span className="size-1.5 rounded-full bg-white/20" />
+                  <span className="size-1.5 rounded-full bg-[#f3d98b]/20" />
                 )}
                 {item}
               </span>
@@ -427,8 +462,8 @@ export function PromptStudio({
       )}
 
       {error && (
-        <div className="mt-3 rounded-xl border border-amber-400/30 bg-amber-400/[0.08] p-3">
-          <p className="text-[11px] leading-relaxed text-amber-100/90">
+        <div className="mt-3 rounded-xl border border-amber-500/30 bg-amber-500/[0.08] p-3">
+          <p className="text-[11px] leading-relaxed text-amber-800/90">
             {error}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -436,13 +471,13 @@ export function PromptStudio({
               <button
                 type="button"
                 onClick={renderFallback}
-                className="rounded-lg border border-white/15 bg-white/5 px-2.5 py-1 text-[11px] font-medium text-white/80 transition hover:bg-white/10 hover:text-white"
+                className="rounded-lg border border-[#c9a13a]/60 bg-[#f3d98b]/5 px-2.5 py-1 text-[11px] font-medium text-[#4a3800]/80 transition hover:bg-[#f3d98b]/10 hover:text-[#3f3000]"
               >
                 Render abstract clip instead
               </button>
             )}
             {retryAfter > 0 && !retryReady && (
-              <span className="rounded-lg border border-white/10 px-2.5 py-1 text-[11px] text-white/45">
+              <span className="rounded-lg border border-[#d9b45a]/50 px-2.5 py-1 text-[11px] text-[#4a3800]/45">
                 Free limit resets in {countdown}s
               </span>
             )}
@@ -450,7 +485,7 @@ export function PromptStudio({
               <button
                 type="button"
                 onClick={handleGenerate}
-                className="rounded-lg border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-[11px] font-medium text-emerald-200 transition hover:bg-emerald-400/15"
+                className="rounded-lg border border-emerald-600/30 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 transition hover:bg-emerald-500/15"
               >
                 Retry now
               </button>
@@ -460,13 +495,13 @@ export function PromptStudio({
       )}
 
       {done && (
-        <div className="mt-4 animate-fade-up rounded-2xl border border-emerald-400/25 bg-emerald-400/[0.06] p-3 sm:p-4">
+        <div className="mt-4 animate-fade-up rounded-2xl border border-emerald-600/25 bg-emerald-500/[0.06] p-3 sm:p-4">
           <div className="flex flex-col gap-4 sm:flex-row">
             <div className="w-full sm:w-48 sm:shrink-0">
               <VideoThumb video={result} />
             </div>
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-emerald-300">
+              <p className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-wider text-emerald-700">
                 <Check className="size-3.5" />{" "}
                 {provider === "procedural"
                   ? usedSceneImage
@@ -474,16 +509,16 @@ export function PromptStudio({
                     : "Abstract clip ready"
                   : "Demo clip ready"}
               </p>
-              <h3 className="mt-1 truncate text-sm font-semibold text-white">
+              <h3 className="mt-1 truncate text-sm font-semibold text-[#3f3000]">
                 {result.title}
               </h3>
-              <p className="mt-1 line-clamp-2 text-xs text-white/50">
+              <p className="mt-1 line-clamp-2 text-xs text-[#4a3800]/50">
                 {result.prompt}
               </p>
               {provider === "procedural" && usedSceneImage && (
                 <>
-                  <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-amber-200/80">
-                    <span className="rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 font-medium">
+                  <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[10px] text-amber-800/80">
+                    <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-medium">
                       Simulated motion
                     </span>
                     The still image is real; the movement is generated by this
@@ -491,9 +526,9 @@ export function PromptStudio({
                     model.
                   </p>
                   {requestedAction && (
-                    <p className="mt-1.5 rounded-lg border border-amber-400/20 bg-amber-400/[0.06] px-2.5 py-1.5 text-[10px] leading-relaxed text-amber-100/75">
+                    <p className="mt-1.5 rounded-lg border border-amber-500/20 bg-amber-500/[0.06] px-2.5 py-1.5 text-[10px] leading-relaxed text-amber-800/75">
                       Your prompt asks the subject to{" "}
-                      <span className="font-medium text-amber-200">
+                      <span className="font-medium text-amber-800">
                         {requestedAction}
                       </span>
                       . This clip does <span className="font-medium">not</span>{" "}
@@ -504,17 +539,17 @@ export function PromptStudio({
                   )}
                 </>
               )}
-              <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-white/50">
-                <span className="rounded-full bg-white/5 px-2 py-0.5">
+              <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-[#4a3800]/50">
+                <span className="rounded-full bg-[#f3d98b]/5 px-2 py-0.5">
                   {result.style}
                 </span>
-                <span className="rounded-full bg-white/5 px-2 py-0.5">
+                <span className="rounded-full bg-[#f3d98b]/5 px-2 py-0.5">
                   {result.aspect}
                 </span>
-                <span className="rounded-full bg-white/5 px-2 py-0.5">
+                <span className="rounded-full bg-[#f3d98b]/5 px-2 py-0.5">
                   {result.duration}s
                 </span>
-                <span className="rounded-full bg-white/5 px-2 py-0.5">
+                <span className="rounded-full bg-[#f3d98b]/5 px-2 py-0.5">
                   {result.voice}
                 </span>
               </div>
@@ -522,7 +557,7 @@ export function PromptStudio({
                 <Button
                   asChild
                   size="sm"
-                  className="rounded-lg brand-gradient text-white"
+                  className="rounded-lg brand-gradient text-[#3f3000]"
                 >
                   <Link href={`/videos/${result.id}`}>
                     <Play className="size-3.5" />
@@ -533,7 +568,7 @@ export function PromptStudio({
                   asChild
                   size="sm"
                   variant="outline"
-                  className="rounded-lg border-white/15 bg-white/5 text-white"
+                  className="rounded-lg border-[#c9a13a]/60 bg-[#f3d98b]/5 text-[#3f3000]"
                 >
                   <Link href={`/videos/${result.id}/download`}>
                     <Download className="size-3.5" />
@@ -544,7 +579,7 @@ export function PromptStudio({
                   size="sm"
                   variant="ghost"
                   onClick={reset}
-                  className="rounded-lg text-white/60 hover:bg-white/10 hover:text-white"
+                  className="rounded-lg text-[#4a3800]/60 hover:bg-[#f3d98b]/10 hover:text-[#3f3000]"
                 >
                   <RotateCcw className="size-3.5" />
                   New

@@ -36,10 +36,10 @@ import { forgetVideo } from "@/lib/video-blobs";
 import { cn } from "@/lib/utils";
 
 const PLAN_STYLES: Record<DemoUser["plan"], string> = {
-  Free: "border-white/10 bg-white/5 text-white/60",
-  Basic: "border-sky-400/30 bg-sky-400/10 text-sky-200",
-  Pro: "border-violet-400/30 bg-violet-500/15 text-violet-200",
-  Premium: "border-amber-400/30 bg-amber-400/10 text-amber-200",
+  Free: "border-[#d9b45a]/50 bg-[#f3d98b]/5 text-[#4a3800]/60",
+  Basic: "border-amber-500/50 bg-amber-300/10 text-amber-700",
+  Pro: "border-amber-500/60 bg-amber-300/15 text-amber-700",
+  Premium: "border-amber-500/30 bg-amber-500/10 text-amber-800",
 };
 
 export default function AdminPage() {
@@ -98,14 +98,14 @@ export default function AdminPage() {
   if (user?.role !== "admin") {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
-        <div className="w-full max-w-md rounded-3xl border border-white/8 bg-white/[0.04] p-6 text-center sm:p-8">
-          <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-amber-400/25 bg-amber-400/10 text-amber-200">
+        <div className="w-full max-w-md rounded-3xl border border-[#d9b45a]/40 bg-[#fffdf5] p-6 text-center sm:p-8">
+          <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-amber-500/25 bg-amber-500/10 text-amber-800">
             <ShieldAlert className="size-6" />
           </span>
-          <h1 className="mt-4 text-xl font-semibold text-white">
+          <h1 className="mt-4 text-xl font-semibold text-[#3f3000]">
             Admin access only
           </h1>
-          <p className="mt-2 text-sm text-white/50">
+          <p className="mt-2 text-sm text-[#4a3800]/50">
             This area is limited to workspace administrators. Use the demo admin
             account to explore the controls.
           </p>
@@ -115,12 +115,12 @@ export default function AdminPage() {
                 const result = signIn("admin@mistyai.app", "admin123");
                 if (result.ok) toast.success("Signed in as demo admin.");
               }}
-              className="h-11 rounded-xl brand-gradient text-white"
+              className="h-11 rounded-xl brand-gradient text-[#3f3000]"
             >
               <ShieldCheck className="size-4" />
               Sign in as demo admin
             </Button>
-            <p className="text-[10px] text-white/30">
+            <p className="text-[10px] text-[#4a3800]/30">
               admin@mistyai.app · admin123
             </p>
           </div>
@@ -133,24 +133,24 @@ export default function AdminPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-violet-300/80">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-amber-700">
             Administration
           </p>
-          <h1 className="mt-1.5 flex items-center gap-2 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h1 className="mt-1.5 flex items-center gap-2 text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-3xl">
             Admin Dashboard
-            <span className="rounded-full border border-violet-400/30 bg-violet-500/15 px-2 py-0.5 text-[10px] font-medium text-violet-200">
+            <span className="rounded-full border border-amber-500/60 bg-amber-300/15 px-2 py-0.5 text-[10px] font-medium text-amber-700">
               Demo
             </span>
           </h1>
-          <p className="mt-1.5 text-sm text-white/50">
+          <p className="mt-1.5 text-sm text-[#4a3800]/50">
             Users, content and usage across the Misty AI workspace.
           </p>
         </div>
-        <div className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2 text-right">
-          <p className="text-[10px] uppercase tracking-wider text-white/35">
+        <div className="rounded-xl border border-[#d9b45a]/40 bg-[#fffdf5] px-3 py-2 text-right">
+          <p className="text-[10px] uppercase tracking-wider text-[#4a3800]/35">
             Signed in as
           </p>
-          <p className="text-xs font-medium text-white">{user.name}</p>
+          <p className="text-xs font-medium text-[#3f3000]">{user.name}</p>
         </div>
       </div>
 
@@ -160,36 +160,36 @@ export default function AdminPage() {
           return (
             <div
               key={stat.label}
-              className="rounded-2xl border border-white/8 bg-white/[0.03] p-4"
+              className="rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4"
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+                <span className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
                   {stat.label}
                 </span>
-                <span className="grid size-8 place-items-center rounded-lg border border-white/10 bg-white/5 text-violet-200">
+                <span className="grid size-8 place-items-center rounded-lg border border-[#d9b45a]/50 bg-[#f3d98b]/5 text-amber-700">
                   <Icon className="size-4" />
                 </span>
               </div>
-              <p className="mt-2 text-2xl font-semibold text-white">
+              <p className="mt-2 text-2xl font-semibold text-[#3f3000]">
                 {stat.value}
               </p>
-              <p className="mt-0.5 text-[11px] text-white/35">{stat.hint}</p>
+              <p className="mt-0.5 text-[11px] text-[#4a3800]/35">{stat.hint}</p>
             </div>
           );
         })}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr]">
-        <div className="min-w-0 rounded-2xl border border-white/8 bg-white/[0.03] p-4 sm:p-5">
+        <div className="min-w-0 rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4 sm:p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-white">Users</h2>
+            <h2 className="text-sm font-semibold text-[#3f3000]">Users</h2>
             <div className="relative w-full sm:w-56">
-              <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-white/30" />
+              <Search className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-[#4a3800]/30" />
               <Input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search users…"
-                className="h-9 rounded-lg border-white/10 bg-white/[0.04] pl-8 text-xs text-white placeholder:text-white/25"
+                className="h-9 rounded-lg border-[#d9b45a]/50 bg-[#fffdf5] pl-8 text-xs text-[#3f3000] placeholder:text-[#8a742f]/70"
               />
             </div>
           </div>
@@ -197,7 +197,7 @@ export default function AdminPage() {
           <div className="mt-3 overflow-x-auto">
             <table className="w-full min-w-[520px] text-left text-xs">
               <thead>
-                <tr className="border-b border-white/8 text-[10px] uppercase tracking-wider text-white/35">
+                <tr className="border-b border-[#d9b45a]/40 text-[10px] uppercase tracking-wider text-[#4a3800]/35">
                   <th className="pb-2 pr-3 font-medium">User</th>
                   <th className="pb-2 pr-3 font-medium">Plan</th>
                   <th className="pb-2 pr-3 font-medium">Video limit</th>
@@ -209,18 +209,18 @@ export default function AdminPage() {
                 {filteredUsers.map((item) => (
                   <tr
                     key={item.email}
-                    className="border-b border-white/5 last:border-0"
+                    className="border-b border-[#d9b45a]/40 last:border-0"
                   >
                     <td className="py-2.5 pr-3">
                       <div className="flex items-center gap-2">
-                        <span className="grid size-7 shrink-0 place-items-center rounded-full brand-gradient text-[10px] font-semibold text-white">
+                        <span className="grid size-7 shrink-0 place-items-center rounded-full brand-gradient text-[10px] font-semibold text-[#3f3000]">
                           {item.name.slice(0, 2).toUpperCase()}
                         </span>
                         <div className="min-w-0">
-                          <p className="truncate font-medium text-white">
+                          <p className="truncate font-medium text-[#3f3000]">
                             {item.name}
                           </p>
-                          <p className="truncate text-[10px] text-white/35">
+                          <p className="truncate text-[10px] text-[#4a3800]/35">
                             {item.email}
                           </p>
                         </div>
@@ -239,11 +239,11 @@ export default function AdminPage() {
                         {item.plan}
                       </span>
                     </td>
-                    <td className="py-2.5 pr-3 text-white/55">
+                    <td className="py-2.5 pr-3 text-[#4a3800]/55">
                       {getPlanLimit(item.plan).videos} /{" "}
                       {getPlanLimit(item.plan).period}
                     </td>
-                    <td className="py-2.5 pr-3 text-white/35">
+                    <td className="py-2.5 pr-3 text-[#4a3800]/35">
                       {new Date(item.createdAt).toLocaleDateString("en-IN", {
                         day: "numeric",
                         month: "short",
@@ -257,14 +257,14 @@ export default function AdminPage() {
                             setConfirmUser(null);
                             toast.success(`${item.name} removed.`);
                           }}
-                          className="rounded-md bg-rose-500/90 px-2 py-1 text-[10px] font-medium text-white"
+                          className="rounded-md bg-rose-500/90 px-2 py-1 text-[10px] font-medium text-[#3f3000]"
                         >
                           Confirm
                         </button>
                       ) : (
                         <button
                           onClick={() => setConfirmUser(item.email)}
-                          className="rounded-md p-1.5 text-white/30 hover:bg-rose-500/10 hover:text-rose-300"
+                          className="rounded-md p-1.5 text-[#4a3800]/30 hover:bg-rose-100 hover:text-rose-600"
                           aria-label={`Remove ${item.name}`}
                         >
                           <Trash2 className="size-3.5" />
@@ -277,7 +277,7 @@ export default function AdminPage() {
                   <tr>
                     <td
                       colSpan={5}
-                      className="py-6 text-center text-[11px] text-white/35"
+                      className="py-6 text-center text-[11px] text-[#4a3800]/35"
                     >
                       No users match your search.
                     </td>
@@ -289,19 +289,19 @@ export default function AdminPage() {
         </div>
 
         <div className="min-w-0 space-y-4">
-          <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4 sm:p-5">
-            <h2 className="flex items-center gap-2 text-sm font-semibold text-white">
-              <Clapperboard className="size-4 text-violet-300" />
+          <div className="rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4 sm:p-5">
+            <h2 className="flex items-center gap-2 text-sm font-semibold text-[#3f3000]">
+              <Clapperboard className="size-4 text-amber-700" />
               Videos by tool
             </h2>
             <div className="mt-3 space-y-2.5">
               {byMode.map((item) => (
                 <div key={item.mode}>
                   <div className="flex items-center justify-between text-[11px]">
-                    <span className="text-white/60">{item.label}</span>
-                    <span className="text-white/40">{item.count}</span>
+                    <span className="text-[#4a3800]/60">{item.label}</span>
+                    <span className="text-[#4a3800]/40">{item.count}</span>
                   </div>
-                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-white/10">
+                  <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-[#f3d98b]/10">
                     <div
                       className="h-full rounded-full brand-gradient"
                       style={{ width: `${(item.count / maxCount) * 100}%` }}
@@ -312,8 +312,8 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] p-4 text-[11px] leading-relaxed text-amber-100/70">
-            <p className="font-medium text-amber-200">Preview environment</p>
+          <div className="rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-4 text-[11px] leading-relaxed text-amber-800/70">
+            <p className="font-medium text-amber-800">Preview environment</p>
             <p className="mt-1">
               All numbers come from demo data in this browser. Nothing is
               connected to real billing, AI rendering or analytics.
@@ -322,16 +322,16 @@ export default function AdminPage() {
         </div>
       </div>
 
-      <div className="min-w-0 rounded-2xl border border-white/8 bg-white/[0.03] p-4 sm:p-5">
+      <div className="min-w-0 rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4 sm:p-5">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-white">
+          <h2 className="text-sm font-semibold text-[#3f3000]">
             Recent videos ({videos.length})
           </h2>
         </div>
         <div className="mt-3 overflow-x-auto">
           <table className="w-full min-w-[600px] text-left text-xs">
             <thead>
-              <tr className="border-b border-white/8 text-[10px] uppercase tracking-wider text-white/35">
+              <tr className="border-b border-[#d9b45a]/40 text-[10px] uppercase tracking-wider text-[#4a3800]/35">
                 <th className="pb-2 pr-3 font-medium">Title</th>
                 <th className="pb-2 pr-3 font-medium">Tool</th>
                 <th className="pb-2 pr-3 font-medium">Style</th>
@@ -344,19 +344,19 @@ export default function AdminPage() {
               {videos.slice(0, 8).map((video) => (
                 <tr
                   key={video.id}
-                  className="border-b border-white/5 last:border-0"
+                  className="border-b border-[#d9b45a]/40 last:border-0"
                 >
-                  <td className="max-w-56 truncate py-2.5 pr-3 font-medium text-white">
+                  <td className="max-w-56 truncate py-2.5 pr-3 font-medium text-[#3f3000]">
                     {video.title}
                   </td>
-                  <td className="py-2.5 pr-3 text-white/50">
+                  <td className="py-2.5 pr-3 text-[#4a3800]/50">
                     {MODE_LABELS[video.mode]}
                   </td>
-                  <td className="py-2.5 pr-3 text-white/50">{video.style}</td>
-                  <td className="py-2.5 pr-3 text-white/50">
+                  <td className="py-2.5 pr-3 text-[#4a3800]/50">{video.style}</td>
+                  <td className="py-2.5 pr-3 text-[#4a3800]/50">
                     {video.duration}s
                   </td>
-                  <td className="py-2.5 pr-3 text-white/35">
+                  <td className="py-2.5 pr-3 text-[#4a3800]/35">
                     {new Date(video.createdAt).toLocaleDateString("en-IN", {
                       day: "numeric",
                       month: "short",
@@ -369,7 +369,7 @@ export default function AdminPage() {
                         void forgetVideo(video.id);
                         toast.success("Video deleted.");
                       }}
-                      className="rounded-md p-1.5 text-white/30 hover:bg-rose-500/10 hover:text-rose-300"
+                      className="rounded-md p-1.5 text-[#4a3800]/30 hover:bg-rose-100 hover:text-rose-600"
                       aria-label={`Delete ${video.title}`}
                     >
                       <Trash2 className="size-3.5" />
@@ -381,7 +381,7 @@ export default function AdminPage() {
                 <tr>
                   <td
                     colSpan={6}
-                    className="py-6 text-center text-[11px] text-white/35"
+                    className="py-6 text-center text-[11px] text-[#4a3800]/35"
                   >
                     No videos yet.
                   </td>

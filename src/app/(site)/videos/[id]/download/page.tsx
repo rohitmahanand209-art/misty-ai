@@ -103,7 +103,7 @@ export default function DownloadPage() {
   if (!ready) {
     return (
       <div className="mx-auto w-full max-w-5xl px-4 py-10 sm:px-6">
-        <div className="h-64 animate-pulse rounded-2xl bg-white/5" />
+        <div className="h-64 animate-pulse rounded-2xl bg-[#f3d98b]/5" />
       </div>
     );
   }
@@ -111,11 +111,11 @@ export default function DownloadPage() {
   if (!video) {
     return (
       <div className="mx-auto w-full max-w-xl px-4 py-16 text-center sm:px-6">
-        <h1 className="text-xl font-semibold text-white">Video not found</h1>
-        <p className="mt-2 text-sm text-white/45">
+        <h1 className="text-xl font-semibold text-[#3f3000]">Video not found</h1>
+        <p className="mt-2 text-sm text-[#4a3800]/45">
           The demo project you tried to download is no longer available.
         </p>
-        <Button asChild className="mt-5 rounded-xl brand-gradient text-white">
+        <Button asChild className="mt-5 rounded-xl brand-gradient text-[#3f3000]">
           <Link href="/my-videos">Back to My Videos</Link>
         </Button>
       </div>
@@ -169,9 +169,9 @@ export default function DownloadPage() {
 
     if (!paintedScene) {
       const colors = activeVideo.gradient.match(/#[0-9a-fA-F]{3,8}/g) ?? [
-        "#7c3aed",
-        "#4f46e5",
-        "#0ea5e9",
+        "#fbbf24",
+        "#f59e0b",
+        "#d97706",
       ];
       const gradient = ctx.createLinearGradient(0, 0, width, height);
       colors.forEach((color, index) => {
@@ -296,45 +296,45 @@ export default function DownloadPage() {
     <div className="mx-auto w-full max-w-5xl px-4 pb-6 pt-6 sm:px-6 sm:pt-9 lg:px-8">
       <Link
         href={`/videos/${activeVideo.id}`}
-        className="inline-flex items-center gap-1.5 text-xs text-white/45 hover:text-white"
+        className="inline-flex items-center gap-1.5 text-xs text-[#4a3800]/45 hover:text-[#3f3000]"
       >
         <ArrowLeft className="size-3.5" />
         Back to video
       </Link>
 
       <div className="mt-4">
-        <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+        <h1 className="text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-3xl">
           Download your video
         </h1>
-        <p className="mt-1.5 text-sm text-white/50">
+        <p className="mt-1.5 text-sm text-[#4a3800]/50">
           Choose an export option for{" "}
-          <span className="text-white/75">{activeVideo.title}</span>.
+          <span className="text-[#4a3800]/75">{activeVideo.title}</span>.
         </p>
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[1fr_1.1fr]">
         <div>
-          <div className="ring-gradient overflow-hidden rounded-3xl bg-black/40 p-2.5">
+          <div className="ring-gradient overflow-hidden rounded-3xl bg-[#fff2c4] p-2.5">
             <VideoThumb video={activeVideo} interactive={false} controls />
           </div>
-          <div className="mt-3 rounded-2xl border border-white/8 bg-white/[0.03] p-3.5">
-            <p className="text-[11px] uppercase tracking-wider text-white/35">
+          <div className="mt-3 rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-3.5">
+            <p className="text-[11px] uppercase tracking-wider text-[#4a3800]/35">
               Project
             </p>
-            <p className="mt-1 text-sm font-medium text-white">
+            <p className="mt-1 text-sm font-medium text-[#3f3000]">
               {activeVideo.title}
             </p>
-            <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-white/45">
-              <span className="rounded-full bg-white/5 px-2 py-0.5">
+            <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] text-[#4a3800]/45">
+              <span className="rounded-full bg-[#f3d98b]/5 px-2 py-0.5">
                 {MODE_LABELS[activeVideo.mode]}
               </span>
-              <span className="rounded-full bg-white/5 px-2 py-0.5">
+              <span className="rounded-full bg-[#f3d98b]/5 px-2 py-0.5">
                 {activeVideo.aspect}
               </span>
-              <span className="rounded-full bg-white/5 px-2 py-0.5">
+              <span className="rounded-full bg-[#f3d98b]/5 px-2 py-0.5">
                 {activeVideo.duration}s
               </span>
-              <span className="rounded-full bg-white/5 px-2 py-0.5">
+              <span className="rounded-full bg-[#f3d98b]/5 px-2 py-0.5">
                 {activeVideo.resolution}
               </span>
             </div>
@@ -342,8 +342,8 @@ export default function DownloadPage() {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+          <div className="rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
               Quality
             </p>
             <div className="mt-2 space-y-1.5">
@@ -356,19 +356,19 @@ export default function DownloadPage() {
                   className={cn(
                     "flex w-full items-center justify-between rounded-xl border px-3 py-2.5 text-left transition",
                     !item.available
-                      ? "cursor-not-allowed border-white/5 bg-white/[0.01] opacity-60"
+                      ? "cursor-not-allowed border-[#d9b45a]/40 bg-[#fffdf5] opacity-60"
                       : quality === item.id
-                        ? "border-violet-400/60 bg-violet-500/15"
-                        : "border-white/10 bg-white/[0.02] hover:border-white/20",
+                        ? "border-amber-500/60 bg-amber-300/15"
+                        : "border-[#d9b45a]/50 bg-[#fffdf5] hover:border-[#c9a13a]/60",
                   )}
                 >
                   <span>
-                    <span className="flex items-center gap-1.5 text-xs font-medium text-white">
-                      <MonitorPlay className="size-3.5 text-violet-300" />
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-[#3f3000]">
+                      <MonitorPlay className="size-3.5 text-amber-700" />
                       {item.label}
-                      {!item.available && <Lock className="size-3 text-white/35" />}
+                      {!item.available && <Lock className="size-3 text-[#4a3800]/35" />}
                     </span>
-                    <span className="mt-0.5 block text-[10px] text-white/40">
+                    <span className="mt-0.5 block text-[10px] text-[#4a3800]/40">
                       {item.note}
                     </span>
                   </span>
@@ -376,26 +376,26 @@ export default function DownloadPage() {
                     className={cn(
                       "grid size-4 place-items-center rounded-full border",
                       quality === item.id && item.available
-                        ? "border-violet-300 bg-violet-400"
-                        : "border-white/20",
+                        ? "border-amber-500/40 bg-amber-300"
+                        : "border-[#c9a13a]/60",
                     )}
                   >
                     {quality === item.id && item.available && (
-                      <Check className="size-2.5 text-white" />
+                      <Check className="size-2.5 text-[#3f3000]" />
                     )}
                   </span>
                 </button>
               ))}
             </div>
-            <p className="mt-2.5 text-[10px] leading-relaxed text-white/35">
+            <p className="mt-2.5 text-[10px] leading-relaxed text-[#4a3800]/35">
               Today the download is the actual render ({activeVideo.resolution}).
               720p and 1080p become selectable only when the PixVerse V6 provider
               is connected; PixVerse V6 does not offer 4K.
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/8 bg-white/[0.03] p-4">
-            <p className="text-[11px] font-medium uppercase tracking-wider text-white/40">
+          <div className="rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4">
+            <p className="text-[11px] font-medium uppercase tracking-wider text-[#4a3800]/40">
               Export options
             </p>
 
@@ -403,80 +403,80 @@ export default function DownloadPage() {
               <button
                 type="button"
                 onClick={downloadPoster}
-                className="flex w-full items-center gap-3 rounded-xl border border-violet-400/30 bg-violet-500/10 p-3 text-left transition hover:bg-violet-500/20"
+                className="flex w-full items-center gap-3 rounded-xl border border-amber-500/60 bg-amber-300/10 p-3 text-left transition hover:bg-amber-300/20"
               >
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg brand-gradient text-white">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg brand-gradient text-[#3f3000]">
                   <ImageDown className="size-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-medium text-white">
+                  <span className="block text-xs font-medium text-[#3f3000]">
                     {activeVideo.source === "procedural"
                       ? "Download scene poster (PNG)"
                       : "Download demo poster (PNG)"}
                   </span>
-                  <span className="block text-[10px] text-white/45">
+                  <span className="block text-[10px] text-[#4a3800]/45">
                     Real image export · {activeVideo.aspect} ratio
                   </span>
                 </span>
-                <Download className="size-4 text-violet-200" />
+                <Download className="size-4 text-amber-700" />
               </button>
 
               <button
                 type="button"
                 onClick={downloadProject}
-                className="flex w-full items-center gap-3 rounded-xl border border-white/10 bg-white/[0.02] p-3 text-left transition hover:border-white/20 hover:bg-white/[0.05]"
+                className="flex w-full items-center gap-3 rounded-xl border border-[#d9b45a]/50 bg-[#fffdf5] p-3 text-left transition hover:border-[#c9a13a]/60 hover:bg-[#fffdf5]"
               >
-                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/80">
+                <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-[#d9b45a]/50 bg-[#f3d98b]/5 text-[#4a3800]/80">
                   <FileText className="size-4" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block text-xs font-medium text-white">
+                  <span className="block text-xs font-medium text-[#3f3000]">
                     Download project details (TXT)
                   </span>
-                  <span className="block text-[10px] text-white/45">
+                  <span className="block text-[10px] text-[#4a3800]/45">
                     Prompt, settings and metadata
                   </span>
                 </span>
-                <Download className="size-4 text-white/50" />
+                <Download className="size-4 text-[#4a3800]/50" />
               </button>
 
               {clip ? (
                 <a
                   href={clip.url}
                   download={`misty-${activeVideo.id}.${videoExtension(clip.mime)}`}
-                  className="flex w-full items-center gap-3 rounded-xl border border-emerald-400/25 bg-emerald-400/[0.06] p-3 text-left transition hover:border-emerald-400/40 hover:bg-emerald-400/10"
+                  className="flex w-full items-center gap-3 rounded-xl border border-emerald-600/25 bg-emerald-500/[0.06] p-3 text-left transition hover:border-emerald-600/40 hover:bg-emerald-500/10"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-emerald-400/25 bg-emerald-400/10 text-emerald-200">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-emerald-600/25 bg-emerald-500/10 text-emerald-700">
                     <Download className="size-4" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-medium text-white">
+                    <span className="block text-xs font-medium text-[#3f3000]">
                       Download video ({videoExtension(clip.mime).toUpperCase()})
                     </span>
-                    <span className="block text-[10px] text-white/45">
+                    <span className="block text-[10px] text-[#4a3800]/45">
                       {formatBytes(clip.size)} · rendered in this browser
                     </span>
                   </span>
-                  <Download className="size-4 text-emerald-200/80" />
+                  <Download className="size-4 text-emerald-700/80" />
                 </a>
               ) : (
                 <button
                   type="button"
                   disabled
-                  className="flex w-full cursor-not-allowed items-center gap-3 rounded-xl border border-white/5 bg-white/[0.01] p-3 text-left opacity-60"
+                  className="flex w-full cursor-not-allowed items-center gap-3 rounded-xl border border-[#d9b45a]/40 bg-[#fffdf5] p-3 text-left opacity-60"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/5 text-white/50">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg border border-[#d9b45a]/50 bg-[#f3d98b]/5 text-[#4a3800]/50">
                     <Lock className="size-4" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block text-xs font-medium text-white/80">
+                    <span className="block text-xs font-medium text-[#4a3800]/80">
                       Video file (MP4)
                     </span>
-                    <span className="block text-[10px] text-white/40">
+                    <span className="block text-[10px] text-[#4a3800]/40">
                       Available after a live render in this browser
                     </span>
                   </span>
-                  <span className="rounded-full bg-white/10 px-2 py-0.5 text-[9px] uppercase tracking-wide text-white/50">
+                  <span className="rounded-full bg-[#f3d98b]/10 px-2 py-0.5 text-[9px] uppercase tracking-wide text-[#4a3800]/50">
                     Soon
                   </span>
                 </button>
@@ -487,7 +487,7 @@ export default function DownloadPage() {
               <Button
                 onClick={copyLink}
                 variant="outline"
-                className="h-9 flex-1 rounded-lg border-white/10 bg-white/[0.03] text-[11px] text-white/75 hover:bg-white/10 hover:text-white"
+                className="h-9 flex-1 rounded-lg border-[#d9b45a]/50 bg-[#fffdf5] text-[11px] text-[#4a3800]/75 hover:bg-[#f3d98b]/10 hover:text-[#3f3000]"
               >
                 {copied ? (
                   <Check className="size-3.5" />
@@ -498,15 +498,15 @@ export default function DownloadPage() {
               </Button>
               <Button
                 asChild
-                className="h-9 rounded-lg brand-gradient px-3 text-[11px] text-white"
+                className="h-9 rounded-lg brand-gradient px-3 text-[11px] text-[#3f3000]"
               >
                 <Link href="/my-videos">My Videos</Link>
               </Button>
             </div>
           </div>
 
-          <div className="flex items-start gap-2.5 rounded-2xl border border-amber-400/20 bg-amber-400/[0.06] p-3.5 text-[11px] leading-relaxed text-amber-100/75">
-            <Info className="mt-0.5 size-4 shrink-0 text-amber-300" />
+          <div className="flex items-start gap-2.5 rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-3.5 text-[11px] leading-relaxed text-amber-800/75">
+            <Info className="mt-0.5 size-4 shrink-0 text-amber-700" />
             <p>
               {activeVideo.source === "procedural"
                 ? `The scene image is real (free Pollinations service, no key). The 10s movement — camera dolly, parallax, butterflies, leaves and glowing particles — is simulated in your browser by Misty AI, not generated by an AI video model.${

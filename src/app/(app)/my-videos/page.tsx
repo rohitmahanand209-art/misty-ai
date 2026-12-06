@@ -74,17 +74,17 @@ export default function MyVideosPage() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-violet-300/80">
+          <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-amber-700">
             Library
           </p>
-          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+          <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-[#3f3000] sm:text-3xl">
             My Videos
           </h1>
-          <p className="mt-1.5 text-sm text-white/50">
+          <p className="mt-1.5 text-sm text-[#4a3800]/50">
             Every demo project you&apos;ve created, ready to preview or download.
           </p>
         </div>
-        <Button asChild className="rounded-xl brand-gradient text-white">
+        <Button asChild className="rounded-xl brand-gradient text-[#3f3000]">
           <Link href="/text-to-video">
             <Plus className="size-4" />
             Create video
@@ -110,16 +110,16 @@ export default function MyVideosPage() {
           return (
             <div
               key={stat.label}
-              className="flex items-center gap-3 rounded-2xl border border-white/8 bg-white/[0.03] p-4"
+              className="flex items-center gap-3 rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-4"
             >
-              <span className="grid size-10 place-items-center rounded-xl border border-white/10 bg-white/5 text-violet-200">
+              <span className="grid size-10 place-items-center rounded-xl border border-[#d9b45a]/50 bg-[#f3d98b]/5 text-amber-700">
                 <Icon className="size-4" />
               </span>
               <div>
-                <p className="text-lg font-semibold leading-none text-white">
+                <p className="text-lg font-semibold leading-none text-[#3f3000]">
                   {stat.value}
                 </p>
-                <p className="mt-1 text-[11px] text-white/40">{stat.label}</p>
+                <p className="mt-1 text-[11px] text-[#4a3800]/40">{stat.label}</p>
               </div>
             </div>
           );
@@ -136,8 +136,8 @@ export default function MyVideosPage() {
               className={cn(
                 "shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-medium transition",
                 filter === item.id
-                  ? "border-violet-400/50 bg-violet-500/20 text-white"
-                  : "border-white/10 bg-white/[0.03] text-white/50 hover:border-white/20 hover:text-white",
+                  ? "border-amber-500/60 bg-amber-300/20 text-[#3f3000]"
+                  : "border-[#d9b45a]/50 bg-[#fffdf5] text-[#4a3800]/50 hover:border-[#c9a13a]/60 hover:text-[#3f3000]",
               )}
             >
               {item.label}
@@ -145,25 +145,25 @@ export default function MyVideosPage() {
           ))}
         </div>
         <div className="relative w-full sm:max-w-xs">
-          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-white/30" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-[#4a3800]/30" />
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder="Search title, prompt or style…"
-            className="h-10 rounded-xl border-white/10 bg-white/[0.04] pl-9 text-sm text-white placeholder:text-white/25"
+            className="h-10 rounded-xl border-[#d9b45a]/50 bg-[#fffdf5] pl-9 text-sm text-[#3f3000] placeholder:text-[#8a742f]/70"
           />
         </div>
       </div>
 
       {filtered.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-white/12 bg-white/[0.02] p-10 text-center">
-          <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-white/10 bg-white/5 text-violet-200">
+        <div className="rounded-2xl border border-dashed border-[#d9b45a]/50 bg-[#fffdf5] p-10 text-center">
+          <span className="mx-auto grid size-12 place-items-center rounded-2xl border border-[#d9b45a]/50 bg-[#f3d98b]/5 text-amber-700">
             <Film className="size-6" />
           </span>
-          <h2 className="mt-3 text-sm font-semibold text-white">
+          <h2 className="mt-3 text-sm font-semibold text-[#3f3000]">
             {videos.length === 0 ? "No videos yet" : "No matching videos"}
           </h2>
-          <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-white/40">
+          <p className="mx-auto mt-1 max-w-sm text-xs leading-relaxed text-[#4a3800]/40">
             {videos.length === 0
               ? "Generate your first demo clip and it will appear here automatically."
               : "Try a different filter or clear your search to see more projects."}
@@ -171,7 +171,7 @@ export default function MyVideosPage() {
           <Button
             asChild
             size="sm"
-            className="mt-4 rounded-lg brand-gradient text-white"
+            className="mt-4 rounded-lg brand-gradient text-[#3f3000]"
           >
             <Link href="/text-to-video">
               <Plus className="size-3.5" />
@@ -184,7 +184,7 @@ export default function MyVideosPage() {
           {filtered.map((video) => (
             <div
               key={video.id}
-              className="group rounded-2xl border border-white/8 bg-white/[0.03] p-3 transition hover:border-violet-400/25"
+              className="group rounded-2xl border border-[#d9b45a]/40 bg-[#fffdf5] p-3 transition hover:border-amber-500/60"
             >
               <Link href={`/videos/${video.id}`} className="block">
                 <VideoThumb video={video} />
@@ -193,19 +193,19 @@ export default function MyVideosPage() {
                 <div className="min-w-0">
                   <Link
                     href={`/videos/${video.id}`}
-                    className="block truncate text-sm font-medium text-white hover:text-violet-200"
+                    className="block truncate text-sm font-medium text-[#3f3000] hover:text-amber-700"
                   >
                     {video.title}
                   </Link>
-                  <p className="mt-0.5 line-clamp-1 text-[11px] text-white/40">
+                  <p className="mt-0.5 line-clamp-1 text-[11px] text-[#4a3800]/40">
                     {video.prompt}
                   </p>
                 </div>
-                <span className="shrink-0 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] text-white/50">
+                <span className="shrink-0 rounded-full border border-[#d9b45a]/50 bg-[#f3d98b]/5 px-2 py-0.5 text-[10px] text-[#4a3800]/50">
                   {MODE_LABELS[video.mode]}
                 </span>
               </div>
-              <div className="mt-2 flex items-center justify-between text-[10px] text-white/35">
+              <div className="mt-2 flex items-center justify-between text-[10px] text-[#4a3800]/35">
                 <span>
                   {video.style} · {video.aspect} · {video.duration}s
                 </span>
@@ -221,7 +221,7 @@ export default function MyVideosPage() {
                   asChild
                   size="sm"
                   variant="outline"
-                  className="h-8 flex-1 rounded-lg border-white/10 bg-white/[0.03] text-[11px] text-white/75 hover:bg-white/10 hover:text-white"
+                  className="h-8 flex-1 rounded-lg border-[#d9b45a]/50 bg-[#fffdf5] text-[11px] text-[#4a3800]/75 hover:bg-[#f3d98b]/10 hover:text-[#3f3000]"
                 >
                   <Link href={`/videos/${video.id}/download`}>
                     <Download className="size-3.5" />
@@ -233,7 +233,7 @@ export default function MyVideosPage() {
                     size="sm"
                     onClick={() => handleDelete(video.id)}
                     onBlur={() => setConfirmId(null)}
-                    className="h-8 rounded-lg bg-rose-500/90 px-2.5 text-[11px] text-white hover:bg-rose-500"
+                    className="h-8 rounded-lg bg-rose-500/90 px-2.5 text-[11px] text-[#3f3000] hover:bg-rose-500"
                   >
                     Confirm
                   </Button>
@@ -242,7 +242,7 @@ export default function MyVideosPage() {
                     size="sm"
                     variant="ghost"
                     onClick={() => setConfirmId(video.id)}
-                    className="h-8 rounded-lg px-2.5 text-white/40 hover:bg-rose-500/10 hover:text-rose-300"
+                    className="h-8 rounded-lg px-2.5 text-[#4a3800]/40 hover:bg-rose-100 hover:text-rose-600"
                     aria-label={`Delete ${video.title}`}
                   >
                     <Trash2 className="size-3.5" />
