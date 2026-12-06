@@ -246,7 +246,7 @@
   }
   .anime-hand {
     transform-box: view-box;
-    transform-origin: 242px 270px;
+    transform-origin: 296px 318px;
     animation: anime-hand 4.6s ease-in-out infinite;
   }
   .anime-float {

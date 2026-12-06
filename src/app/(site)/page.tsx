@@ -10,7 +10,6 @@ import {
   LayoutDashboard,
   Mic,
   Palette,
-  Play,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -164,81 +163,7 @@ export default function HomePage() {
       <ScrollReveal />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[36rem] grid-bg" />
 
-      <section className="relative mx-auto w-full max-w-7xl px-4 pb-6 pt-10 sm:px-6 sm:pt-16 lg:px-8">
-        <div className="grid items-center gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-12">
-          <div className="min-w-0 animate-fade-up">
-            <div className="inline-flex items-center gap-2 rounded-full border border-violet-400/25 bg-violet-500/10 px-3 py-1.5 text-[11px] font-medium text-violet-200 sm:text-xs">
-              <span className="flex size-1.5 rounded-full bg-violet-300" />
-              New · Hindi + English AI voice over
-              <ArrowRight className="size-3" />
-            </div>
-
-            <h1 className="mt-5 text-[2.7rem] font-semibold leading-[1.02] tracking-tight text-white sm:text-6xl">
-              Misty <span className="text-gradient">AI</span>
-            </h1>
-
-            <p className="mt-3 text-[1.55rem] font-semibold leading-tight tracking-tight sm:text-3xl">
-              Create Amazing{" "}
-              <span className="text-gradient">Videos with AI</span>
-            </p>
-
-            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/60 sm:text-lg">
-              Misty AI turns a sentence or a photo into a polished video — with
-              cinematic styles, reels-ready formats and natural Hindi or English
-              narration. Built for creators on Android.
-            </p>
-
-            <div className="mt-6 flex flex-col gap-2.5 sm:flex-row sm:items-center">
-              <Button
-                asChild
-                size="lg"
-                className="h-12 rounded-xl brand-gradient px-6 text-[15px] font-semibold text-white shadow-xl shadow-violet-900/40"
-              >
-                <Link href="#studio">
-                  <Sparkles className="size-5" />
-                  Create Your Video
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="h-12 rounded-xl border-white/15 bg-white/5 px-6 text-[15px] text-white hover:bg-white/10"
-              >
-                <Link href="/my-videos">
-                  <Play className="size-4" />
-                  Watch demo clips
-                </Link>
-              </Button>
-            </div>
-
-            <div className="mt-7 grid max-w-lg grid-cols-3 gap-3">
-              {[
-                { value: "12k+", label: "Demo projects" },
-                { value: "2", label: "Voice languages" },
-                { value: "4.9", label: "Creator rating", star: true },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-xl border border-white/8 bg-white/[0.03] px-3 py-2.5"
-                >
-                  <p className="flex items-center gap-1 text-lg font-semibold text-white">
-                    {stat.value}
-                    {stat.star && (
-                      <Star className="size-3.5 fill-amber-300 text-amber-300" />
-                    )}
-                  </p>
-                  <p className="text-[11px] text-white/45">{stat.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="min-w-0 animate-fade-up">
-            <AnimeHero />
-          </div>
-        </div>
-      </section>
+      <AnimeHero />
 
       <section
         id="studio"
